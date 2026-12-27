@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1729">
+<title>生日之旅</title>
+<meta name="claude:search" content="生日之旅：Mael 一月來台灣的中法雙語旅行 app，夜航風格。下方分頁有今天、行程、航班、地圖、提示、備選；今天頁有倒數和訂位進度；行程 1/13 到 1/25 每天左右滑，分頭的日子會岔成兩條，每站都連到 Google 地圖並標步行或車程時間。">
+<meta name="description" content="Mael à Taïwan, 01.2027">
+<meta property="og:title" content="生日之旅 · Mael à Taïwan">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="生日之旅">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@200;300;400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e1729;--ink:#ece5d4;--mute:rgba(236,229,212,.62);--line:rgba(236,229,212,.14);--gold:#d8b56d;--gold2:#f2dfa8;--rose:#eaa6a3;--sky:#93b6dc;--card:rgba(255,255,255,.05);--card2:rgba(255,255,255,.08)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#070c17}
+body{color:var(--ink);font:300 13px/1.6 "Noto Sans TC",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:8px}
+body[data-l=zh] .fr,body[data-l=fr] .zh{display:none}
+body[data-v=s] .lane.m,body[data-v=m] .lane.s{display:none}
+body[data-v=s] .split,body[data-v=m] .split{grid-template-columns:minmax(0,1fr)}
+svg{display:block}
+
+.app{max-width:430px;min-height:100dvh;margin:0 auto;position:relative;background:var(--bg);overflow:hidden;padding-bottom:96px}
+@media(min-width:470px){.app{margin:24px auto;min-height:calc(100dvh - 48px);border-radius:34px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(216,181,109,.15)}}
+.aur{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.aur i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;animation:float 18s ease-in-out infinite alternate}
+.aur i:nth-child(1){width:260px;height:260px;background:#2d3f7a;top:-60px;right:-80px}
+.aur i:nth-child(2){width:220px;height:220px;background:#4a2f63;top:260px;left:-120px;animation-duration:24s}
+.aur i:nth-child(3){width:200px;height:200px;background:#1d5a68;top:620px;right:-90px;animation-duration:21s}
+@keyframes float{to{transform:translate(30px,40px) scale(1.15)}}
+.stars{position:absolute;left:0;right:0;top:0;height:180px;pointer-events:none}
+.stars i{position:absolute;border-radius:50%;background:#fff;animation:tw var(--d,3s) ease-in-out var(--w,0s) infinite}
+@keyframes tw{0%,100%{opacity:.2}50%{opacity:1}}
+.shoot{position:absolute;right:40px;top:30px;width:80px;height:1px;background:linear-gradient(90deg,#fff,transparent);opacity:0;animation:shoot 9s ease-out 3s infinite}
+@keyframes shoot{0%{transform:translate(0,0) rotate(-30deg);opacity:0}1%{opacity:1}7%{transform:translate(-190px,110px) rotate(-30deg);opacity:0}100%{opacity:0}}
+
+/* header */
+.hd{position:relative;z-index:3;padding:18px 20px 6px;display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:10px}
+.moon{width:24px;height:24px;border-radius:50%;box-shadow:-5px 3px 0 0 var(--gold2);transform:rotate(-20deg);filter:drop-shadow(0 0 6px rgba(242,223,168,.5));margin-left:6px}
+.brand h1{margin:0;font:300 17px/1.2 "Noto Serif TC",serif;letter-spacing:.24em;color:var(--gold)}
+.brand h1 .fr{font:italic 400 19px/1 "Cormorant Garamond",serif;letter-spacing:.02em}
+.brand small{display:block;font:400 9px "Jost",sans-serif;letter-spacing:.26em;color:var(--mute);text-transform:uppercase}
+.cd{margin-left:auto;font:400 10px "Jost",sans-serif;letter-spacing:.1em;color:var(--gold);border:1px solid rgba(216,181,109,.4);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;font-size:10px;letter-spacing:.06em;background:rgba(14,23,41,.6)}
+.seg button{border-radius:999px;padding:0 10px;min-height:28px;color:var(--mute);transition:background .3s,color .3s}
+.seg button[aria-pressed=true]{background:var(--gold);color:var(--bg)}
+
+/* views */
+.view{display:none;position:relative;z-index:2;padding:0 20px}
+.view.on{display:block;animation:vin .45s ease both}
+@keyframes vin{from{opacity:0;transform:translateY(10px)}}
+.vt{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:14px 0 12px}
+.vt h2{margin:0;font:200 24px/1.2 "Noto Serif TC",serif;letter-spacing:.2em}
+.vt h2 .fr{font:italic 300 26px/1 "Cormorant Garamond",serif;letter-spacing:.02em}
+.vt p{margin:0;color:var(--mute);font-size:11px}
+.note{font-size:10px;color:var(--mute);margin:10px 0 0}
+
+/* day strip */
+.strip{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:4px -20px 0;padding:4px 20px 10px;scroll-snap-type:x proximity}
+.strip::-webkit-scrollbar{display:none}
+.pill{flex:none;width:46px;padding:7px 0 6px;border-radius:16px;text-align:center;border:1px solid var(--line);background:var(--card);scroll-snap-align:center;transition:background .3s,border-color .3s,transform .3s;position:relative}
+.pill b{display:block;font:300 18px/1 "Cormorant Garamond",serif}
+.pill small{font-size:9px;color:var(--mute);letter-spacing:.06em}
+.pill i{position:absolute;left:50%;bottom:-3px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--c1)}
+.pill.bd::after{content:"";position:absolute;top:4px;right:5px;width:5px;height:5px;border-radius:50%;background:var(--rose);box-shadow:0 0 6px var(--rose)}
+.pill[aria-current=true]{background:linear-gradient(160deg,var(--c1),var(--c2));border-color:rgba(255,255,255,.25);transform:translateY(-2px)}
+.pill[aria-current=true] small{color:var(--ink)}
+
+/* day */
+.dayw{touch-action:pan-y}
+.day.sl{animation:sl .45s cubic-bezier(.2,.8,.3,1) both}
+.day.sr{animation:sr .45s cubic-bezier(.2,.8,.3,1) both}
+@keyframes sl{from{opacity:0;transform:translateX(36px)}}
+@keyframes sr{from{opacity:0;transform:translateX(-36px)}}
+.dhero{position:relative;border-radius:22px;padding:12px 14px 12px;background:linear-gradient(150deg,var(--c1),var(--c2));overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.dhero::before{content:"";position:absolute;inset:0;background:radial-gradient(120px 120px at 85% 15%,rgba(255,255,255,.18),transparent 70%)}
+.dhero .top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;position:relative}
+.dnum{font:300 40px/.9 "Cormorant Garamond",serif;text-align:center}
+.dnum small{display:block;font:400 8.5px "Jost",sans-serif;letter-spacing:.14em;margin-top:3px;opacity:.85;text-transform:uppercase}
+.dic{width:44px;height:44px;color:#fff;opacity:.9;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.dhero h3{position:relative;margin:2px 0 0;font:300 15px/1.3 "Noto Serif TC",serif;letter-spacing:.1em}
+.dhero h3 .fr{font:italic 400 17px/1.1 "Cormorant Garamond",serif;letter-spacing:.01em}
+.city{position:relative;font:400 9px "Jost",sans-serif;letter-spacing:.18em;opacity:.85;text-transform:uppercase}
+.tags{position:relative;display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.tag{font-size:9.5px;padding:0 8px;border-radius:999px;background:rgba(255,255,255,.16);letter-spacing:.04em}
+.tag.bd{background:var(--rose);color:#3a1c22}
+.acts{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.acts .btn{min-height:30px;padding:0 11px;font-size:10.5px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 13px;border-radius:999px;font-size:11px;letter-spacing:.04em;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);transition:transform .15s,background .3s}
+.btn:active{transform:scale(.95)}
+.btn svg{width:14px;height:14px}
+.btn.g{background:rgba(216,181,109,.14);border-color:rgba(216,181,109,.45);color:var(--gold)}
+.btn.dis{opacity:.45;pointer-events:none}
+.bd-sparkle{position:absolute;inset:0;pointer-events:none}
+.bd-sparkle i{position:absolute;width:4px;height:4px;background:#fff;border-radius:50%;animation:tw 1.8s ease-in-out var(--w) infinite}
+
+.tools{display:flex;justify-content:space-between;align-items:center;margin:14px 0 6px}
+.lg{display:flex;gap:10px;font-size:10px;color:var(--mute)}
+.lg span::before,.who::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:4px;background:var(--c);vertical-align:1px}
+.b{--c:var(--gold)}.s{--c:var(--rose)}.m{--c:var(--sky)}
+
+.tl{list-style:none;margin:0;padding:0}
+.it,.go{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;animation:rise .5s ease calc(var(--i,0)*55ms) both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.it{padding:5px 0 9px}
+.it time{font:400 13px/1.45 "Cormorant Garamond",serif;letter-spacing:.03em;color:var(--gold)}
+.it>div{border-left:1px solid var(--line);padding-left:14px;position:relative}
+.it>div::before{content:"";position:absolute;left:-4px;top:6px;width:7px;height:7px;border-radius:50%;background:var(--c,var(--gold));box-shadow:0 0 8px var(--c,var(--gold))}
+.go>div{border-left:1px dashed rgba(236,229,212,.22);padding:0 0 9px 14px;display:flex;align-items:center;gap:6px;font-size:10px;letter-spacing:.04em;color:var(--mute)}
+.go svg{width:13px;height:13px;flex:none;animation:hop 1.6s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-2px)}}
+.nm{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
+.pl{font-weight:400;font-size:13.5px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(236,229,212,.3)}
+.pl svg{display:inline;width:9px;height:9px;margin-left:3px;opacity:.6}
+.np{font-weight:400;font-size:13.5px}
+.ds{font-size:11px;color:var(--mute)}
+.st{font-size:9px;letter-spacing:.06em;padding:0 7px;border-radius:999px;border:1px solid currentColor;line-height:1.6;white-space:nowrap}
+.st.ok{color:#0f2a1d;background:#9fd8b4;border-color:#9fd8b4}.st.ok::before{content:"✓ "}.st.todo{color:var(--rose);border-style:dashed}.st.idea{color:var(--sky)}.st.ex{color:var(--mute)}
+.tk{display:flex;flex-wrap:wrap;gap:3px 8px;align-items:center;font-size:12px;padding:7px 10px;border:1px solid rgba(216,181,109,.28);border-radius:14px;background:var(--card)}
+.tk .no{font-size:9.5px;letter-spacing:.06em;padding:0 8px;border-radius:999px;background:var(--gold);color:var(--bg);font-weight:500}
+.tk .pl{font-size:12px}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 8px 48px;animation:rise .5s ease calc(var(--i,0)*55ms) both}
+.lane{border-left:1px solid var(--c);padding:2px 0 4px 10px;border-radius:0 12px 12px 0;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 10%,transparent),transparent)}
+.lane .it{grid-template-columns:minmax(0,1fr);gap:0;padding:4px 0;animation:none}
+.lane .it>div{border:0;padding:0}
+.lane .it>div::before{display:none}
+.who{font-size:10px;letter-spacing:.06em}
+.sn{grid-column:1/-1;font-size:10px;color:var(--mute);margin:0}
+.hint{display:flex;justify-content:center;gap:16px;align-items:center;margin-top:14px;color:var(--mute);font-size:10px}
+.hint button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+.hint svg{width:14px;height:14px}
+
+/* flights */
+.pass{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,#1b2a4a,#121c33);border:1px solid rgba(216,181,109,.3);margin-bottom:16px;animation:rise .5s ease calc(var(--i,0)*120ms) both}
+.pass .ph{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;font:400 10px "Jost",sans-serif;letter-spacing:.2em;background:rgba(216,181,109,.12);color:var(--gold);text-transform:uppercase}
+.pass .pr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;padding:16px 18px 8px}
+.pass .c b{display:block;font:300 40px/1 "Cormorant Garamond",serif;color:var(--gold)}
+.pass .c small{font-size:10px;color:var(--mute)}
+.pass .c:last-child{text-align:right}
+.mid{position:relative;height:30px;margin:0 12px}
+.mid svg.arc{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mid .pp{position:absolute;left:0;top:2px;width:15px;height:15px;color:var(--gold);transform:rotate(90deg);animation:glide 5s ease-in-out infinite}
+@keyframes glide{0%{left:0;top:16px;opacity:0}12%{opacity:1}50%{top:0}88%{opacity:1}100%{left:calc(100% - 15px);top:16px;opacity:0}}
+.pass .pm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:12px 18px;border-top:1px dashed rgba(216,181,109,.3);position:relative}
+.pass .pm::before,.pass .pm::after{content:"";position:absolute;top:-9px;width:18px;height:18px;border-radius:50%;background:var(--bg)}
+.pass .pm::before{left:-10px}.pass .pm::after{right:-10px}
+.pass .pm span{display:block;font-size:9px;letter-spacing:.16em;color:var(--mute)}
+.pass .pm strong{font:400 15px "Cormorant Garamond",serif}
+.pass .pf{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 18px 16px}
+.bc{height:26px;width:120px;opacity:.55;background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 3px,var(--ink) 3px 4px,transparent 4px 6px,var(--ink) 6px 8px,transparent 8px 9px,var(--ink) 9px 10px,transparent 10px 13px)}
+
+/* map */
+.mapc{border-radius:26px;background:var(--card);border:1px solid var(--line);padding:16px;position:relative}
+.mapc svg{width:70%;margin:0 auto}
+.isl{fill:rgba(147,182,220,.08);stroke:rgba(216,181,109,.7);stroke-width:.8}
+.rt{fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.view.on .rt{animation:draw 2.4s cubic-bezier(.6,.1,.3,1) .3s forwards}
+.rt.b{stroke:var(--sky);animation-delay:1.4s!important}
+.rt.c{stroke:var(--rose);animation-delay:2s!important}
+@keyframes draw{to{stroke-dashoffset:0}}
+.cdot{fill:var(--gold2);cursor:pointer}
+.ring{fill:none;stroke:var(--gold);stroke-width:.8;transform-box:fill-box;transform-origin:center;animation:ring 2.6s ease-out infinite}
+@keyframes ring{from{transform:scale(.4);opacity:.9}to{transform:scale(2.4);opacity:0}}
+.lb{font:400 10px "Noto Sans TC",sans-serif;fill:var(--ink)}
+.mleg{display:flex;gap:12px;justify-content:center;font-size:10px;color:var(--mute);margin-top:6px}
+.mleg span::before{content:"";display:inline-block;width:14px;height:0;border-top:1.5px solid var(--c);margin-right:5px;vertical-align:3px}
+.cities{display:grid;gap:8px;margin-top:14px}
+.cty{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-align:left;width:100%;transition:transform .15s}
+.cty:active{transform:scale(.98)}
+.cty .sw{width:34px;height:34px;border-radius:12px;background:linear-gradient(150deg,var(--c1),var(--c2));flex:none;display:grid;place-items:center}
+.cty .sw svg{width:20px;height:20px;color:#fff}
+.cty b{font-weight:400;font-size:13px;display:block}
+.cty small{color:var(--mute);font-size:10px}
+.cty .ds2{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.cty .ds2 span{font:400 11px "Cormorant Garamond",serif;padding:0 7px;border-radius:999px;border:1px solid rgba(216,181,109,.35);color:var(--gold)}
+
+/* tips */
+.tipg{display:grid;gap:10px}
+.tip{border-radius:22px;background:var(--card);border:1px solid var(--line);overflow:hidden;animation:rise .5s ease calc(var(--i,0)*70ms) both}
+.tip summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:56px}
+.tip summary::-webkit-details-marker{display:none}
+.tip .ic{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:var(--tc);flex:none}
+.tip .ic svg{width:18px;height:18px;color:#fff}
+.tip summary b{font-weight:400;font-size:13.5px;display:block}
+.tip summary small{font-size:10px;color:var(--mute)}
+.tip summary::after{content:"";margin-left:auto;width:7px;height:7px;border-right:1px solid var(--mute);border-bottom:1px solid var(--mute);transform:rotate(45deg);transition:transform .35s;flex:none}
+.tip[open] summary::after{transform:rotate(225deg)}
+.tip .bd2{padding:0 14px 14px 60px;animation:rise .4s both}
+.tip .bd2 p{margin:0 0 10px;font-size:12px;color:rgba(236,229,212,.82)}
+.tip .row{display:flex;flex-wrap:wrap;gap:6px}
+.phr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ph2{text-align:left;padding:10px 12px;border-radius:16px;background:var(--card2);border:1px solid var(--line);transition:transform .15s}
+.ph2:active{transform:scale(.96)}
+.ph2 b{display:block;font:400 15px/1.3 "Noto Sans TC",sans-serif}
+.ph2 small{font-size:10px;color:var(--mute)}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(7,12,23,.96);display:grid;place-items:center;padding:30px;text-align:center;animation:vin .3s both}
+.ov[hidden]{display:none}
+.ov b{display:block;font:400 clamp(40px,13vw,64px)/1.3 "Noto Sans TC",sans-serif;color:#fff}
+.ov small{display:block;margin-top:18px;color:var(--mute);font-size:12px}
+
+/* alt */
+.flt{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none}
+.flt button{flex:none;font-size:11px;padding:0 13px;min-height:30px;border-radius:999px;border:1px solid var(--line);color:var(--mute);transition:all .3s}
+.flt button[aria-pressed=true]{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+.altg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.alt{border-radius:22px;padding:12px;background:linear-gradient(165deg,var(--c1),var(--c2));position:relative;overflow:hidden;min-height:140px;display:flex;flex-direction:column;animation:rise .45s ease calc(var(--i,0)*50ms) both}
+.alt .k{font:400 9px "Jost",sans-serif;letter-spacing:.2em;opacity:.8;text-transform:uppercase}
+.alt b{font-weight:400;font-size:13.5px;line-height:1.35;margin-top:4px}
+.alt p{margin:4px 0 10px;font-size:10.5px;opacity:.82}
+.alt .btn{margin-top:auto;align-self:flex-start;min-height:30px;padding:0 11px;font-size:10px}
+.alt svg.bg{position:absolute;right:-8px;top:-8px;width:64px;height:64px;color:#fff;opacity:.16}
+.alt[hidden]{display:none}
+
+/* picks */
+.addc{border-radius:22px;padding:14px;margin-bottom:14px;background:linear-gradient(160deg,rgba(216,181,109,.16),rgba(216,181,109,.04));border:1px solid rgba(216,181,109,.35)}
+.addc h4{margin:0 0 2px;font:400 13px "Noto Sans TC",sans-serif;letter-spacing:.08em;color:var(--gold2)}
+.addc p.s{margin:0 0 10px;font-size:10.5px;color:var(--mute)}
+.fld{display:block;width:100%;min-height:40px;margin-bottom:8px;padding:0 12px;border-radius:14px;border:1px solid var(--line);background:rgba(7,12,23,.55);color:var(--ink);font:300 13px "Noto Sans TC",sans-serif}
+.fld::placeholder{color:rgba(236,229,212,.4)}
+.fld:focus{outline:none;border-color:var(--gold)}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.cats button,.dgrid button{min-height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line);font-size:11px;color:var(--mute);transition:all .25s}
+.cats button[aria-pressed=true],.dgrid button[aria-pressed=true]{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+.addc .go2{display:flex;align-items:center;gap:10px}
+.addc .msg{font-size:10.5px;color:var(--mute)}
+.addc .msg.bad{color:var(--rose)}
+.btn.pri{background:var(--gold);color:var(--bg);border-color:var(--gold);font-weight:500}
+.alt .dy{position:absolute;top:10px;right:10px;font:400 11px "Cormorant Garamond",serif;padding:0 8px;border-radius:999px;background:rgba(255,255,255,.9);color:#222}
+.alt .ab{display:flex;gap:6px;margin-top:auto;flex-wrap:wrap}
+.alt .ab .btn{margin-top:0}
+.alt.new{outline:1px solid rgba(242,223,168,.5)}
+.sheet{position:fixed;inset:0;z-index:55;background:rgba(7,12,23,.7);display:flex;align-items:flex-end;justify-content:center;animation:vin .25s both}
+.sheet[hidden]{display:none}
+.sheet>div{width:100%;max-width:430px;border-radius:26px 26px 0 0;background:#141f36;border-top:1px solid rgba(216,181,109,.35);padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+.sheet h4{margin:0 0 4px;font:400 15px "Noto Serif TC",serif;letter-spacing:.08em}
+.sheet p{margin:0 0 12px;font-size:11px;color:var(--mute)}
+.dgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.dgrid button{padding:0;min-height:44px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.dgrid button b{font:300 17px "Cormorant Garamond",serif;color:var(--ink)}
+.dgrid button[aria-pressed=true] b{color:var(--bg)}
+.dgrid button small{font-size:9px}
+.sheet .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sheet .msg{font-size:10.5px;color:var(--rose);margin-top:8px;min-height:14px}
+/* today */
+.rings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ringc{border-radius:22px;padding:14px 10px 12px;text-align:center;background:linear-gradient(160deg,var(--c1),var(--c2));position:relative;overflow:hidden;animation:rise .5s ease calc(var(--i,0)*90ms) both}
+.ringc svg{width:96px;height:96px;margin:0 auto;transform:rotate(-90deg)}
+.ringc .tr{fill:none;stroke:rgba(255,255,255,.16);stroke-width:3}
+.ringc .pr{fill:none;stroke:var(--gold2);stroke-width:3;stroke-linecap:round;stroke-dasharray:214;stroke-dashoffset:214;transition:stroke-dashoffset 1.6s cubic-bezier(.3,.8,.3,1) .3s;filter:drop-shadow(0 0 4px rgba(242,223,168,.6))}
+.ringc .n{position:absolute;left:0;right:0;top:36px;font:300 34px/1 "Cormorant Garamond",serif}
+.ringc .n small{display:block;font:400 9px "Jost",sans-serif;letter-spacing:.16em;margin-top:2px;opacity:.8}
+.ringc b{display:block;font-weight:400;font-size:12px;margin-top:6px}
+.ringc p{margin:0;font-size:10px;opacity:.75}
+.sec{margin-top:16px}
+.sec h4{margin:0 0 8px;font:400 11px "Noto Sans TC",sans-serif;letter-spacing:.12em;color:var(--mute);display:flex;justify-content:space-between;align-items:center}
+.sec h4 span.c{font:400 12px "Cormorant Garamond",serif;color:var(--gold)}
+.bar{height:6px;border-radius:99px;background:var(--card2);overflow:hidden;margin-bottom:10px}
+.bar i{display:block;height:100%;width:var(--w);border-radius:99px;background:linear-gradient(90deg,#9fd8b4,var(--gold));transition:width 1.2s ease .4s}
+.bk{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin-bottom:6px;transition:transform .15s}
+.bk:active{transform:scale(.98)}
+.bk .dt{font:400 14px "Cormorant Garamond",serif;color:var(--gold);width:34px;flex:none}
+.bk b{font-weight:400;font-size:12.5px;flex:1}
+.bk .st{flex:none}
+.oklist summary{list-style:none;cursor:pointer;font-size:11px;color:var(--mute);padding:6px 2px}
+.oklist summary::-webkit-details-marker{display:none}
+.nowc{border-radius:22px;padding:14px;background:linear-gradient(150deg,var(--c1),var(--c2));animation:rise .5s both}
+.nowc .k{font:400 9px "Jost",sans-serif;letter-spacing:.2em;opacity:.8;text-transform:uppercase}
+.nowc b{display:block;font:300 18px/1.3 "Noto Serif TC",serif;letter-spacing:.08em;margin:4px 0}
+.nowc .nx{font-size:12px;opacity:.9}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.bc2{width:min(86vw,380px);margin:0 auto 18px;background:#fff;padding:14px 0 8px}
+.bcs{width:100%;height:110px}
+.bcn{display:block;margin-top:8px;font:500 20px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;color:#111}
+.ov.light{background:#fff}.ov.light b{color:#777;font-size:12px;font-weight:400;letter-spacing:.2em}.ov.light small{color:#666}
+.steps{margin:0 0 10px;padding-left:18px;font-size:12px;color:rgba(236,229,212,.82)}
+.steps li{margin-bottom:4px}
+.tip .q{display:block;font-size:11px;color:var(--gold);margin-bottom:4px}
+
+.gov{position:fixed;inset:0;z-index:60;background:#fff;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px;text-align:center;overflow:auto;animation:vin .3s both}
+.gov[hidden]{display:none}
+.gov .say{font:500 clamp(24px,7.4vw,34px)/1.5 "Noto Sans TC",sans-serif;margin:0 0 14px}
+.gov .say em{font-style:normal;display:inline-block;min-width:1.4em;padding:0 6px;border-radius:10px;background:#f2dfa8}
+.gov .hr{display:flex;align-items:center;gap:14px;margin:0 0 16px}
+.gov .hr button{width:48px;height:48px;border-radius:50%;border:1px solid #bbb;font-size:24px;color:#111;flex:none}
+.gov .hr span{font-size:12px;color:#666}
+.gov .bc2{margin-bottom:6px}
+.gov small{color:#666;font-size:12px}
+.gov .x{margin-top:16px;min-height:40px;padding:0 22px;border-radius:999px;border:1px solid #bbb;color:#111;font-size:13px}
+.gchip{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom));z-index:21;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 12px;border-radius:999px;background:rgba(20,31,54,.94);border:1px solid var(--gold);font-size:12px;color:var(--gold2);white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.gchip[hidden]{display:none}
+.gchip svg{width:16px;height:16px;flex:none}
+.gchip.late{border-color:var(--rose);color:var(--rose)}
+.gchip button{min-height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--line);font-size:11px;color:var(--ink)}
+
+/* tab bar */
+.tabs{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:430px;z-index:20;padding:8px 14px calc(10px + env(safe-area-inset-bottom))}
+@media(min-width:470px){.tabs{bottom:24px;padding-bottom:12px}}
+.tabs nav{position:relative;display:grid;grid-template-columns:repeat(6,1fr);border-radius:26px;background:rgba(20,31,54,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(216,181,109,.2);box-shadow:0 10px 30px rgba(0,0,0,.4);padding:6px}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0 5px;color:var(--mute);font-size:9px;letter-spacing:.06em;position:relative;z-index:1;transition:color .3s;min-height:48px}
+.tabs button svg{width:20px;height:20px;transition:transform .3s}
+.tabs button[aria-selected=true]{color:var(--gold)}
+.tabs button[aria-selected=true] svg{transform:translateY(-2px)}
+.ind{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/6);border-radius:20px;background:rgba(216,181,109,.12);transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rt{stroke-dashoffset:0}}
+</style>
+</head>
+<body data-l="zh" data-v="all">
+<div class="app" id="app">
+ <div class="aur"><i></i><i></i><i></i></div>
+ <div class="stars" id="stars"><div class="shoot"></div></div>
+ <header class="hd">
+  <div class="brand"><div class="moon"></div><div><h1><span class="zh">生日之旅</span><span class="fr">Mael à Taïwan</span></h1><small>Taïwan · 01.2027</small></div></div>
+  <span class="cd" id="cd"></span>
+  <div class="seg" role="group" aria-label="語言 Langue"><button data-l="zh">中</button><button data-l="fr">FR</button></div>
+ </header>
+
+ <section class="view" id="v-today" role="tabpanel"></section>
+ <section class="view" id="v-days" role="tabpanel">
+  <div class="strip" id="strip"></div>
+  <div class="dayw" id="dayw"></div>
+  <div class="hint"><button id="prev" aria-label="前一天"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><span class="zh">左右滑換一天</span><span class="fr">Glisse pour changer de jour</span><button id="next" aria-label="下一天"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
+ </section>
+ <section class="view" id="v-fly" role="tabpanel"></section>
+ <section class="view" id="v-map" role="tabpanel"></section>
+ <section class="view" id="v-tips" role="tabpanel"></section>
+ <section class="view" id="v-alt" role="tabpanel"></section>
+</div>
+<div class="tabs"><nav role="tablist" id="tabs"><span class="ind" id="ind"></span></nav></div>
+<div class="gov" id="gov" hidden role="dialog" aria-modal="true"></div>
+<div class="gchip" id="gchip" hidden></div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true"></div>
+<div class="ov" id="ov" hidden role="dialog" aria-modal="true"><div><div id="ovx"></div><b id="ovt"></b><small><span class="zh">點一下關閉</span><span class="fr">Touche pour fermer</span></small></div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const L=(z,f)=>`<span class="zh">${z}</span><span class="fr">${f}</span>`;
+const G=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const pin='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>';
+const PLN='M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z';
+const sv=(d,w=1.4)=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const I={
+ cal:sv('<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>'),
+ plane:`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${PLN}" fill="currentColor"/></svg>`,
+ map:sv('<path d="M9 4l-5 2v14l5-2 6 2 5-2V4l-5 2z"/><path d="M9 4v14M15 6v14"/>'),
+ tip:sv('<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>'),
+ star:sv('<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'),
+ route:sv('<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>'),
+ sun:sv('<circle cx="10" cy="10" r="3.5"/><path d="M10 3v1.5M3 10h1.5M5 5l1 1M15 5l-1 1"/><path d="M9 20h9a3.5 3.5 0 0 0 0-7 4.5 4.5 0 0 0-8.5 2A2.5 2.5 0 0 0 9 20z"/>'),
+ walk:sv('<circle cx="13" cy="4" r="1.8"/><path d="M13 7l-3 5 3 2v6M10 12l-3 2M13 9l3 3h3M13 14l-3 6"/>',1.6),
+ car:sv('<path d="M4 15v-3l2-5h12l2 5v3z"/><path d="M4 12h16"/><circle cx="8" cy="16.5" r="1.4"/><circle cx="16" cy="16.5" r="1.4"/>',1.6),
+ metro:sv('<rect x="6" y="3" width="12" height="14" rx="4"/><path d="M6 11h12M9 20l-2 2M15 20l2 2M9 14h.01M15 14h.01"/>',1.6),
+ train:sv('<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M8 20l-2 2M16 20l2 2"/><circle cx="9" cy="13.5" r=".6"/><circle cx="15" cy="13.5" r=".6"/>',1.6),
+ phone:sv('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'),
+ bus:sv('<rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 11h14M8 21v-3M16 21v-3"/>'),
+ card:sv('<rect x="3" y="6" width="18" height="12" rx="3"/><path d="M3 10h18M7 15h3"/>'),
+ sos:sv('<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.01"/>',1.6),
+ chat:sv('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/>'),
+ out:sv('<path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/>'),
+ eye:sv('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
+ cup:sv('<path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 11h2a2 2 0 0 1 0 4h-2M8 3c0 2 2 2 2 4M12 3c0 2 2 2 2 4"/>'),
+ bowl:sv('<path d="M3 12h18a9 7 0 0 1-18 0zM8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4"/>'),
+ spa:sv('<path d="M4 15c0 3 4 5 8 5s8-2 8-5H4zM8 12c0-2 1.5-2 1.5-4S8 6 8 4M12 12c0-2 1.5-2 1.5-4S12 6 12 4M16 12c0-2 1.5-2 1.5-4S16 6 16 4"/>'),
+ home:sv('<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/>'),
+ rcpt:sv('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'),
+ gym:sv('<path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"/>',1.6),
+ paw:sv('<circle cx="7" cy="9" r="1.8"/><circle cx="11" cy="6" r="1.8"/><circle cx="15" cy="6.5" r="1.8"/><circle cx="18" cy="10" r="1.8"/><path d="M8 17c0-3 2-5 4.5-5s4.5 2 4.5 5c0 2-2 2.5-4.5 2.5S8 19 8 17z"/>')
+};
+const ICON={
+ home:sv('<path d="M8 40V22l16-13 16 13v18z"/><path d="M20 40V29h8v11"/><path d="M4 44h40M34 8c3 0 5 2 5 5"/>',1.2).replace('0 0 24 24','0 0 48 48'),
+ tower:sv('<path d="M24 3v5M21 8h6l-1 6h-4zM19 14h10l-1 7h-8zM18 21h12l-1 7H19zM17 28h14l-1 8H18zM16 36h16v8H16z"/><path d="M6 44h36"/>',1.2).replace('0 0 24 24','0 0 48 48'),
+ temple:sv('<path d="M4 18c8 0 12-6 20-10 8 4 12 10 20 10M8 18h32M12 18v20M36 18v20M20 18v20M28 18v20M6 38h36M4 44h40"/><path d="M14 26c6 0 7-3 10-5 3 2 4 5 10 5"/>',1.2).replace('0 0 24 24','0 0 48 48'),
+ wave:sv('<path d="M4 30c5 0 5-4 10-4s5 4 10 4 5-4 10-4 5 4 10 4M4 38c5 0 5-4 10-4s5 4 10 4 5-4 10-4 5 4 10 4"/><circle cx="32" cy="14" r="6"/><path d="M12 22l6-10 6 10"/>',1.2).replace('0 0 24 24','0 0 48 48'),
+ mount:sv('<path d="M2 32l12-16 8 10 6-7 18 13"/><path d="M4 38c5 0 5-3 10-3s5 3 10 3 5-3 10-3 5 3 10 3M8 44c4 0 4-2 8-2s4 2 8 2 4-2 8-2 4 2 8 2"/><circle cx="36" cy="10" r="4"/>',1.2).replace('0 0 24 24','0 0 48 48'),
+ steam:sv('<path d="M6 30h36c0 8-8 12-18 12S6 38 6 30z"/><path d="M16 24c0-4 3-4 3-8s-3-4-3-8M24 24c0-4 3-4 3-8s-3-4-3-8M32 24c0-4 3-4 3-8s-3-4-3-8"/>',1.2).replace('0 0 24 24','0 0 48 48'),
+ cake:sv('<path d="M8 44V28h32v16zM8 34c4 3 8-3 12 0s8 3 12 0 6-3 8 0"/><path d="M16 28v-8M24 28v-8M32 28v-8"/><path d="M16 16c-1.5-1.5 0-4 0-4s1.5 2.5 0 4zM24 16c-1.5-1.5 0-4 0-4s1.5 2.5 0 4zM32 16c-1.5-1.5 0-4 0-4s1.5 2.5 0 4z"/><path d="M4 44h40"/>',1.2).replace('0 0 24 24','0 0 48 48'),
+ jet:`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 34c10-2 24-10 40-24" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="1 4" stroke-linecap="round"/><g transform="translate(30 14) rotate(50) translate(-12 -12)"><path d="${PLN}" fill="currentColor"/></g></svg>`
+};
+const C={
+ lt:{z:'龍潭',f:'Longtan',c:['#5b4692','#211a42'],ic:'home'},
+ tp:{z:'台北',f:'Taipei',c:['#3753a6','#17204b'],ic:'tower'},
+ tn:{z:'台南',f:'Tainan',c:['#b3623f','#4c2236'],ic:'temple'},
+ kh:{z:'高雄',f:'Kaohsiung',c:['#24838c','#15334e'],ic:'wave'},
+ hl:{z:'花蓮',f:'Hualien',c:['#2c79b0','#112d57'],ic:'mount'},
+ jx:{z:'礁溪',f:'Jiaoxi',c:['#33896f','#143846'],ic:'steam'}
+};
+const ST={ok:L('已訂','Réservé'),todo:L('未訂','Pas réservé'),idea:L('想法','Idée'),ex:L('範例','Exemple')};
+const P=(z,f,q)=>q?`<a class="pl" href="${/^https:/.test(q)?q:G(q)}" target="_blank" rel="noopener">${L(z,f)}${pin}</a>`:`<span class="np">${L(z,f)}</span>`;
+const it=(t,z,f,q,dz,df,st)=>({t,z,f,q,dz,df,st});
+const go=(k,z,f)=>({go:k,z,f});
+const tr=(no,nf,t1,a,af,qa,t2,b,bf,qb,st,dz,df)=>({tr:1,no,nf,t1,a,af,qa,t2,b,bf,qb,st,dz,df});
+const sp=(s,m,nz,nf)=>({sp:[s,m],nz,nf});
+const WD=['週日','週一','週二','週三','週四','週五','週六'],WF=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
+const work=(dz,df)=>sp(it(L('白天','Journée'),'上班','Au travail','','晚上回龍潭','Retour à Longtan le soir'),it(L('白天','Journée'),'自由活動','Libre','',dz||'出門可以看提示頁',df||'Voir l’onglet Conseils pour sortir'),'這天分頭，晚上再會合','Chacun sa journée, on se retrouve le soir');
+const D=[
+ {d:13,c:'lt',z:'Mael 抵達',f:'Arrivée de Mael',tags:[L('抵達','Arrivée')],ic:'jet',x:[
+  it('09:00','桃園機場 第二航廈 抵達','Arrivée à TPE, terminal 2','桃園國際機場 第二航廈','從巴黎轉機一次過來，Shanety 去接機','De Paris, une escale. Shanety vient te chercher','ok'),
+  go('car','回龍潭 約 30 分','Vers Longtan, env. 30 min'),
+  it(L('白天','Journée'),'休息、倒時差','Repos, décalage horaire','','',''),
+  it(L('晚上','Soir'),'和爸媽吃晚餐','Dîner avec mes parents','','','')]},
+ {d:14,c:'lt',z:'分頭的一天',f:'Chacun sa journée',tags:[L('分頭','Séparés')],x:[
+  work(),
+  it(L('晚上','Soir'),'龍潭火鍋','Fondue à Longtan','','還沒選哪家','Restaurant à choisir','idea')]},
+ {d:15,c:'tp',z:'生日快樂',f:'Joyeux anniversaire',bd:1,tags:[L('生日','Anniversaire')],ic:'cake',x:[
+  it('10:45','北美館','Musée des beaux-arts','臺北市立美術館','坂本龍一《觀音．聽時》11:00 場，提早報到','Expo Ryuichi Sakamoto, créneau de 11:00','todo'),
+  go('metro','捷運 圓山到雙連 約 15 分','Métro Yuanshan → Shuanglian, env. 15 min'),
+  it('13:00','厚 咖啡 HOLD','Café HOLD','厚 咖啡 HOLD cafe 中山北路二段59巷8號','午餐吃蛋餅，只收現金','Déjeuner, espèces uniquement',''),
+  go('metro','捷運到東區 約 20 分','Métro vers Dongqu, env. 20 min'),
+  it('15:00','做指甲','Manucure','','在東區','À Dongqu',''),
+  go('metro','捷運到南港 約 20 分','Métro vers Nangang, env. 20 min'),
+  it('17:00','台北漢來 入住','Hôtel Hanlai Taipei','台北漢來大飯店 經貿一路168號','生日住一晚','Nuit d’anniversaire','todo'),
+  go('car','計程車到 101 約 20 分','Taxi jusqu’au 101, env. 20 min'),
+  it('19:00','隨意鳥地方','Dîner au 101','隨意鳥地方 台北101 85樓','101 的 85 樓，Mael 訂好了','85e étage du 101, réservé par Mael','ok'),
+  go('walk','步行 約 5 分','À pied, env. 5 min'),
+  it(L('飯後','Après'),'菲林拍貼 ATT 4 FUN','Photomaton argentique ATT 4 FUN','ATT 4 FUN 台北 信義區 松壽路12號','2 樓空橋，24 小時，吃完飯散步過去拍','2e étage, ouvert 24 h/24, après le dîner',''),
+  go('car','計程車回南港漢來 約 20 分','Taxi vers l’hôtel à Nangang, env. 20 min')]},
+ {d:16,c:'tn',z:'南下台南',f:'Direction Tainan',tags:[L('高鐵','TGV')],x:[
+  tr('高鐵 0825','THSR 0825','12:00','南港','Nangang','高鐵南港站','14:11','台南','Tainan','高鐵台南站','ok'),
+  go('train','台南高鐵站到台南火車站 約 25 分','Gare THSR → gare de Tainan, env. 25 min'),
+  it('15:00','休日行旅 入住','Vacay Stay Hotel','休日行旅 Vacay Stay Hotel 台南','住兩晚','2 nuits','ok'),
+  it(L('晚上','Soir'),'台南晚餐','Dîner à Tainan','','還沒決定','À décider','idea')]},
+ {d:17,c:'kh',z:'台南 高雄',f:'Tainan, Kaohsiung',tags:[L('台鐵','Train')],x:[
+  go('train','台鐵 台南站到高雄 約 30 到 50 分','Train Tainan → Kaohsiung, 30 à 50 min'),
+  it(L('白天','Journée'),'高雄一日','Journée à Kaohsiung','','行程還沒排','Programme à définir','idea'),
+  it(L('找一餐','Un repas'),'丹丹漢堡','Dan Dan Burger','丹丹漢堡 高雄','還沒選哪間，南部才有','Chaîne du sud, adresse à choisir','idea'),
+  it(L('晚上','Soir'),'回台南','Retour à Tainan','','','','')]},
+ {d:18,c:'tn',z:'吃遍台南',f:'Manger à Tainan',tags:[L('退房','Départ')],x:[
+  it('11:00','休日行旅 退房','Départ du Vacay Stay','休日行旅 Vacay Stay Hotel 台南','','',''),
+  it(L('白天','Journée'),'台南吃吃喝喝','Gourmandises à Tainan','','','','idea'),
+  it(L('離開前','Avant de partir'),'紅磚布丁','Red Brick Pudding','紅磚布丁 台南','離開台南前一定要買，帶回家','À acheter avant de quitter Tainan',''),
+  tr('高鐵 0846','THSR 0846','17:41','台南','Tainan','高鐵台南站','19:07','新竹','Hsinchu','高鐵新竹站','ok','2 車 5D、5E，上車前先取票','Voiture 2, places 5D et 5E'),
+  go('car','家人到新竹高鐵站接','La famille vient nous chercher')]},
+ {d:19,c:'lt',z:'上班日',f:'Jour de travail',tags:[L('分頭','Séparés')],x:[
+  work(),
+  it(L('晚上','Soir'),'鼎泰豐','Din Tai Fung','鼎泰豐','下班後一起吃','Après le travail','')]},
+ {d:20,c:'lt',z:'上班日',f:'Jour de travail',tags:[L('分頭','Séparés')],x:[work(),it(L('晚上','Soir'),'晚餐待定','Dîner à définir','','','','idea')]},
+ {d:21,c:'lt',z:'上班日',f:'Jour de travail',tags:[L('分頭','Séparés')],x:[work(),it(L('晚上','Soir'),'晚餐待定','Dîner à définir','','','','idea')]},
+ {d:22,c:'hl',z:'去花蓮',f:'Direction Hualien',tags:[L('看海','Vue mer')],x:[
+  go('bus','709 公車轉捷運到板橋','Bus 709 puis métro jusqu’à Banqiao'),
+  tr('普悠瑪 224','Puyuma 224','11:45','板橋','Banqiao','板橋車站','14:32','新城','Xincheng','新城車站','ok','3 車 45、47 號，上車前先取票','Voiture 3, places 45 et 47'),
+  it('14:50','飯店接駁車','Navette de l’hôtel','新城車站','免費，1/21 晚上 8 點前打 03 861 2000 預約','Gratuit, à réserver par téléphone avant le 21/01 à 20:00','todo'),
+  it('15:00','煙波 沁海 入住','Lakeshore Qinhai','煙波大飯店花蓮太魯閣 沁海','行政豪華海景套房，8 到 12 樓，有陽台。用 Mael 的名字訂的','Suite vue mer avec balcon, étages 8 à 12, au nom de Mael','ok'),
+  it(L('晚上','Soir'),'海・燒肉','Yakiniku Umi','海・燒肉 新城鄉','只能訂位','Sur réservation uniquement','todo'),
+  it('20:00','飯店樂舞表演','Spectacle de danse à l’hôtel','','週五週六 20:00 到 21:00，戶外草坪或 1 樓漫波茶堂，趕得上再看','Ven. et sam. 20:00 à 21:00, pelouse ou salon de thé au rez-de-chaussée','idea')]},
+ {d:23,c:'jx',z:'水豚和泡腳',f:'Capybaras et bain de pieds',tags:[L('動物','Animaux'),L('泡腳','Bain de pieds')],x:[
+  it('11:00','煙波 沁海 退房','Départ, Lakeshore Qinhai','煙波大飯店花蓮太魯閣 沁海','退房後在漫饗食堂吃早午餐，含在房價，到 13:30，松葉蟹加了一份。人少時只到 10:00，入住時先問','Brunch inclus jusqu’à 13:30, une portion de crabe en plus. S’il y a peu de clients, seulement jusqu’à 10:00 : à vérifier à l’arrivée',''),
+  go('car','計程車到新城站 約 15 分','Taxi jusqu’à la gare, env. 15 min'),
+  tr('普悠瑪 219','Puyuma 219','12:26','新城','Xincheng','新城車站','13:31','礁溪','Jiaoxi','礁溪車站','ok'),
+  go('car','計程車 約 10 分','Taxi, env. 10 min'),
+  it('13:45','回巢 Homing','Homing','回巢 Homing 礁溪 大塭路18-17號','餵水豚和黑臉綿羊，只收現金','Capybaras et moutons, espèces',''),
+  go('car','16:15 出發，計程車 約 10 分','Départ 16:15, taxi env. 10 min'),
+  it('16:25','柯氏蔥油餅','Galettes Ke','柯氏蔥油餅 礁溪','一起排隊，大約 30 分','La queue ensemble, env. 30 min',''),
+  go('walk','步行 約 6 分','À pied, env. 6 min'),
+  it('17:00','湯圍溝公園','Parc Tangweigou','湯圍溝溫泉公園','免費泡腳，大約 20 分','Bain de pieds gratuit, env. 20 min',''),
+  go('walk','步行 約 5 分','À pied, env. 5 min'),
+  it('17:30','恬鑫溫體牛肉鍋','Fondue Tianxin','恬鑫四季溫體牛肉鍋 礁溪店','晚餐，只收現金','Dîner, espèces uniquement','todo'),
+  go('walk','步行 約 15 分','À pied, env. 15 min'),
+  it('19:15','奕順軒','Yishunxuan','奕順軒 礁溪','買奶凍捲','Roulés à la crème',''),
+  go('walk','步行 約 5 分到礁溪站','À pied jusqu’à la gare, env. 5 min'),
+  tr('普悠瑪 235','Puyuma 235','19:58','礁溪','Jiaoxi','礁溪車站','21:29','板橋','Banqiao','板橋車站','ok','4 車 1、3 號，上車前先取票','Voiture 4, places 1 et 3')]},
+ {d:24,c:'tp',z:'台北散步',f:'Balade à Taipei',tags:[L('看天氣','Selon la météo')],x:[
+  it(L('下午','Après-midi'),'More and more 復古拍貼','Photomaton rétro More and more','More and more 復古拍貼機 承德路二段83-1號','大同區 承德路，自己挑框貼貼紙','Datong, photos rétro à décorer','idea'),
+  go('metro','捷運到華山 約 20 分','Métro vers Huashan, env. 20 min'),
+  it(L('下午','Après-midi'),'進擊的巨人 快閃店','Pop-up L’Attaque des Titans','華山1914文化創意產業園區 西二館','華山西二館，11:00 到 19:00','Huashan, de 11:00 à 19:00','idea'),
+  go('metro','捷運到信義區 約 20 分','Métro vers Xinyi, env. 20 min'),
+  it('17:30','惠安公園','Parc Hui’an','惠安公園 台北 信義區','看 101 夕陽，天氣好再去','Coucher de soleil sur le 101','idea')]},
+ {d:25,c:'lt',z:'Mael 回法國',f:'Retour en France',tags:[L('晚上起飛','Vol le soir')],ic:'jet',x:[
+  it(L('白天','Journée'),'最後一天','Dernière journée','','還沒排','À définir','idea'),
+  it('15:40','到桃園機場 第二航廈','À l’aéroport, terminal 2','桃園國際機場 第二航廈','建議起飛前 3 小時到','Conseillé : 3 h avant le vol',''),
+  it('18:40','起飛回巴黎','Décollage vers Paris','','轉機一次，1/26 06:45 到巴黎','Une escale, arrivée 26/01 à 06:45','ok')]}
+];
+const GO={car:I.car,walk:I.walk,metro:I.metro,train:I.train,bus:I.bus};
+let k=0;
+const row=(x,c,i)=>{
+ if(x.go)return `<li class="go" style="--i:${i}"><span></span><div>${GO[x.go]}<span>${L(x.z,x.f)}</span></div></li>`;
+ const st=x.st?`<span class="st ${x.st}">${ST[x.st]}</span>`:'';
+ if(x.tr)return `<li class="it ${c}" style="--i:${i}"><time>${x.t1}</time><div><div class="tk"><span class="no">${L(x.no,x.nf)}</span><span>${P(x.a,x.af,x.qa)} ${x.t1} → ${x.t2} ${P(x.b,x.bf,x.qb)}</span>${st}</div>${x.dz?`<div class="ds" style="margin-top:4px">${L(x.dz,x.df)}</div>`:''}</div></li>`;
+ return `<li class="it ${c}" style="--i:${i}"><time>${x.t}</time><div><div class="nm">${P(x.z,x.f,x.q)}${st}</div>${x.dz?`<div class="ds">${L(x.dz,x.df)}</div>`:''}</div></li>`;
+};
+const tl=A=>A.map((x,i)=>x.sp?`<li class="split" style="--i:${i}">${[['s','Shanety'],['m','Mael']].map(([c,n],j)=>`<div class="lane ${c}"><span class="who ${c}">${n}</span><ul class="tl">${row(x.sp[j],c,i)}</ul></div>`).join('')}<p class="sn">${L(x.nz,x.nf)}</p></li>`:row(x,'b',i)).join('');
+const qs=A=>A.flatMap(x=>x.q?[x.q]:x.tr?[x.qa,x.qb]:[]).filter((q,i,a)=>q&&!/^https:/.test(q)&&q!==a[i-1]);
+const dir=A=>{const q=qs(A);if(q.length<2)return '';const w=q.slice(1,-1).join('|');return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(q[0])+'&destination='+encodeURIComponent(q.at(-1))+(w?'&waypoints='+encodeURIComponent(w):'');};
+const wd=d=>new Date(2027,0,d).getDay();
+const wx=(c,d)=>'https://www.google.com/search?q='+encodeURIComponent(c.z+' 天氣'+((new Date(2027,0,d)-Date.now())/864e5<7?' 1月'+d+'日':''));
+const spark=Array.from({length:9},(_,i)=>`<i style="left:${(i*37+8)%92}%;top:${(i*53+12)%80}%;--w:${(i%5)*.35}s"></i>`).join('');
+const dayHTML=(o)=>{const c=C[o.c],r=dir(o.x);return `<div class="dhero" style="--c1:${c.c[0]};--c2:${c.c[1]}">${o.bd?`<div class="bd-sparkle">${spark}</div>`:''}
+ <div class="top"><div class="dnum">${o.d}<small>${L('1 月 '+WD[wd(o.d)],WF[wd(o.d)]+' janv.')}</small></div><div><div class="city">${L(c.z,c.f)} · ${L('第 '+(o.d-12)+' 天','Jour '+(o.d-12))}</div>
+ <h3>${L(o.z,o.f)}</h3>
+ <div class="tags">${o.bd?`<span class="tag bd">${L('壽星','Anniv.')}</span>`:''}${o.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div></div><div class="dic">${ICON[o.ic||c.ic]}</div></div>
+ <div class="acts">${r?`<a class="btn" href="${r}" target="_blank" rel="noopener">${I.route}${L('整天路線','Itinéraire')}</a>`:''}<a class="btn" href="${wx(c,o.d)}" target="_blank" rel="noopener">${I.sun}${L(c.z+'天氣','Météo '+c.f)}</a></div>
+</div>
+<div class="tools"><div class="lg"><span class="b">${L('一起','Ensemble')}</span><span class="s">Shanety</span><span class="m">Mael</span></div>
+<div class="seg" role="group" aria-label="看誰的行程"><button data-v="all">${L('全部','Tout')}</button><button data-v="s">S</button><button data-v="m">M</button></div></div>
+<ul class="tl">${tl(o.x.concat(pickItems(o.d)))}</ul>`;};
+
+/* strip */
+$('#strip').innerHTML=D.map((o,i)=>{const c=C[o.c];return `<button class="pill${o.bd?' bd':''}" data-d="${i}" style="--c1:${c.c[0]};--c2:${c.c[1]}"><b>${o.d}</b><small>${L(WD[wd(o.d)].slice(1),WF[wd(o.d)])}</small><i></i></button>`}).join('');
+const show=(i,dir)=>{k=Math.max(0,Math.min(D.length-1,i));const w=$('#dayw');w.innerHTML=`<article class="day ${dir>0?'sl':dir<0?'sr':''}">${dayHTML(D[k])}</article>`;
+ document.querySelectorAll('.pill').forEach((p,j)=>p.setAttribute('aria-current',j===k));
+ const p=document.querySelectorAll('.pill')[k];p.parentNode.scrollTo({left:p.offsetLeft-p.parentNode.clientWidth/2+p.clientWidth/2,behavior:'smooth'});sync();};
+$('#strip').addEventListener('click',e=>{const p=e.target.closest('.pill');if(p)show(+p.dataset.d,+p.dataset.d-k)});
+$('#prev').onclick=()=>show(k-1,-1);$('#next').onclick=()=>show(k+1,1);
+let sx=null,sy=0;const dw=$('#dayw');
+dw.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+dw.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)show(k+(dx<0?1:-1),dx<0?1:-1)});
+
+/* flights */
+const FL=[[L('去程','Aller'),'CDG',L('巴黎 第一航廈','Paris, T1'),'TPE',L('桃園 第二航廈','Taoyuan, T2'),L('1/12 週二','mar. 12/01'),'09:55',L('1/13 09:00','13/01 09:00'),L('轉機一次 · 16 小時 5 分','1 escale · 16 h 05')],[L('回程','Retour'),'TPE',L('桃園 第二航廈','Taoyuan, T2'),'CDG',L('巴黎 第一航廈','Paris, T1'),L('1/25 週一','lun. 25/01'),'18:40',L('1/26 06:45','26/01 06:45'),L('轉機一次 · 19 小時 5 分','1 escale · 19 h 05')]];
+$('#v-fly').innerHTML=`<div class="vt"><h2>${L('航班','Vols')}</h2><p>${L('Mael 的機票','Les billets de Mael')}</p></div>`+FL.map((f,i)=>`<article class="pass" style="--i:${i}"><div class="ph"><span>${f[0]} · Mael</span><span>${L('已訂','Réservé')}</span></div>
+<div class="pr"><div class="c"><b>${f[1]}</b><small>${f[2]}</small></div><div class="mid"><svg class="arc" viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M0 26 Q50 -6 100 26" fill="none" stroke="rgba(216,181,109,.5)" stroke-dasharray="1 3" vector-effect="non-scaling-stroke"/></svg><span class="pp">${I.plane}</span></div><div class="c"><b>${f[3]}</b><small>${f[4]}</small></div></div>
+<div class="pm"><div><span>${L('日期','DATE')}</span><strong>${f[5]}</strong></div><div><span>${L('起飛','DÉPART')}</span><strong>${f[6]}</strong></div><div><span>${L('抵達','ARRIVÉE')}</span><strong>${f[7]}</strong></div></div>
+<div class="pf"><span class="btn g">${I.plane}${f[8]}</span><span class="bc"></span></div></article>`).join('')+`<p class="note">${L('時間都是當地時間。回程那天建議 15:40 前到桃園機場第二航廈。','Heures locales. Le 25, arriver à l’aéroport (T2) vers 15:40.')}</p>`;
+
+/* map */
+const MC={lt:[124,50],tp:[149,36],tn:[29,241],kh:[37,277],hl:[156,128],jx:[172,57],hc:[105,59]};
+const pt=c=>MC[c].join(' ');
+const isl='M151 10 L169 25 L193 39 L179 55 L181 80 L158 142 L148 192 L136 230 L115 265 L92 307 L87 350 L77 347 L63 304 L29 278 L18 240 L14 225 L23 202 L28 170 L40 135 L55 113 L69 90 L92 57 L106 37 L138 23 Z';
+const dIdx=c=>D.map((o,i)=>[o,i]).filter(([o])=>o.c===c);
+$('#v-map').innerHTML=`<div class="vt"><h2>${L('路線','Itinéraire')}</h2><p>${L('點城市跳到那天','Touche une ville')}</p></div>
+<div class="mapc"><svg viewBox="0 0 250 360" role="img" aria-label="台灣路線圖"><path class="isl" d="${isl}"/>
+<path class="rt" pathLength="1" d="M${pt('lt')} Q138 36 ${pt('tp')}"/>
+<path class="rt" pathLength="1" d="M${pt('tp')} Q120 44 ${pt('hc')} Q46 140 ${pt('tn')}"/>
+<path class="rt b" pathLength="1" d="M${pt('tn')} Q20 262 ${pt('kh')}"/>
+<path class="rt c" pathLength="1" d="M${pt('tp')} Q166 38 ${pt('jx')} Q184 96 ${pt('hl')}"/>
+${Object.entries(C).map(([key,c])=>`<g data-c="${key}" style="cursor:pointer"><circle class="ring" cx="${MC[key][0]}" cy="${MC[key][1]}" r="5"/><circle class="cdot" cx="${MC[key][0]}" cy="${MC[key][1]}" r="3"/><text class="lb" x="${MC[key][0]+(key==='lt'?-34:8)}" y="${MC[key][1]+(key==='lt'?14:4)}"><tspan class="zh">${c.z}</tspan><tspan class="fr">${c.f}</tspan></text></g>`).join('')}</svg>
+<div class="mleg"><span style="--c:var(--gold)">${L('高鐵','TGV')}</span><span style="--c:var(--sky)">${L('台鐵','Train')}</span><span style="--c:var(--rose)">${L('東部','Côte est')}</span></div></div>
+<div class="cities">${Object.entries(C).map(([key,c])=>`<button class="cty" data-c="${key}" style="--c1:${c.c[0]};--c2:${c.c[1]}"><span class="sw">${ICON[c.ic]}</span><span><b>${L(c.z,c.f)}</b><small>${L(dIdx(key).length+' 天',dIdx(key).length+' jour(s)')}</small></span><span class="ds2">${dIdx(key).map(([o])=>`<span>1/${o.d}</span>`).join('')}</span></button>`).join('')}</div>`;
+$('#v-map').addEventListener('click',e=>{const t=e.target.closest('[data-c]');if(!t)return;const f=dIdx(t.dataset.c)[0];if(f){tab(1);show(f[1],0)}});
+
+/* tips */
+const PH=[['謝謝','Merci'],['不好意思','Excusez-moi'],['這個多少錢？','C’est combien ?'],['我不要香菜','Sans coriandre svp'],['可以刷卡嗎？','Carte acceptée ?'],['不用袋子，謝謝','Pas besoin de sac'],['內用','Sur place'],['外帶','À emporter']];
+const GYM='桃園市平鎮區中庸路18號';
+const BAR='<div class="bc2"><svg class="bcs" viewBox="-10 0 179 40" preserveAspectRatio="none" role="img" aria-label="載具條碼 /FJE4CHS"><path d="M0 0h1v40h-1zM4 0h1v40h-1zM6 0h3v40h-3zM10 0h3v40h-3zM14 0h1v40h-1zM16 0h1v40h-1zM20 0h1v40h-1zM24 0h1v40h-1zM26 0h1v40h-1zM30 0h1v40h-1zM32 0h1v40h-1zM34 0h3v40h-3zM38 0h3v40h-3zM44 0h1v40h-1zM46 0h1v40h-1zM48 0h1v40h-1zM50 0h1v40h-1zM52 0h3v40h-3zM58 0h3v40h-3zM62 0h1v40h-1zM64 0h3v40h-3zM68 0h1v40h-1zM70 0h3v40h-3zM76 0h1v40h-1zM78 0h1v40h-1zM80 0h1v40h-1zM82 0h1v40h-1zM86 0h3v40h-3zM90 0h1v40h-1zM92 0h3v40h-3zM96 0h3v40h-3zM100 0h3v40h-3zM104 0h1v40h-1zM108 0h1v40h-1zM110 0h1v40h-1zM112 0h3v40h-3zM116 0h1v40h-1zM118 0h1v40h-1zM122 0h3v40h-3zM126 0h1v40h-1zM128 0h1v40h-1zM130 0h3v40h-3zM134 0h1v40h-1zM136 0h3v40h-3zM142 0h1v40h-1zM144 0h1v40h-1zM148 0h1v40h-1zM150 0h3v40h-3zM154 0h3v40h-3zM158 0h1v40h-1z" fill="#000"/></svg><span class="bcn">/FJE4CHS</span></div>';
+const BTN=b=>b[2]?`<a class="btn g" href="${b[2]}"${b[2].startsWith('http')?' target="_blank" rel="noopener"':''}>${b[0]}${b[1]}</a>`:`<span class="btn g dis">${b[0]}${b[1]}</span>`;
+const tipBody=t=>t.phr?`<div class="phr">${PH.map(p=>`<button class="ph2" data-p="${p[0]}"><b>${p[0]}</b><small>${p[1]}</small></button>`).join('')}</div>`
+ :t.carrier?`<span class="q">${L('店員問「有載具嗎？」或「載具？」','Si on te demande « 載具 ? »')}</span><p>${L('點下面的按鈕，把手機給店員掃條碼就好。不想用也可以說「不用」。','Touche le bouton et montre le code-barres au vendeur. Sinon, dis « 不用 » (non merci).')}</p><div class="row"><button class="btn g" data-bar="1">${I.rcpt}${L('出示載具','Montrer le code')}</button><button class="btn" data-p="不用，謝謝">${L('不用','Non merci')}</button></div>`
+ :t.gym?`<p>${L(GYM+'<br>每天 06:00 到 22:00，電話 03 439 6175','Zhongyong Rd 18, Pingzhen<br>Tous les jours 06:00 à 22:00, tél. 03 439 6175')}</p><span class="q">${L('怎麼去','Y aller')}</span><ol class="steps"><li>${L('在平常等 709 的站牌對面上車，搭往「平鎮分局」的方向，不是往永寧','Bus 709 en face de notre arrêt habituel, direction « 平鎮分局 », pas 永寧')}</li><li>${L('坐到終點「平鎮分局」下車，按「帶我去」走幾分鐘就到','Descends au terminus « 平鎮分局 », puis quelques minutes à pied (bouton « Y aller »)')}</li><li>${L('回程在中庸路搭 709 往永寧方向，到家那站下車','Retour : 709 direction 永寧 sur la rue Zhongyong, descends à notre arrêt')}</li></ol><span class="q">${L('到了之後','Sur place')}</span><ol class="steps"><li>${L('一樓櫃檯先買票：按「給櫃檯看」，用加減按鈕選今天要待幾小時，整個畫面直接給櫃檯看','Billet au comptoir du rez-de-chaussée : touche « Pour le comptoir », choisis le nombre d’heures, puis montre l’écran')}</li><li>${L('搭電梯上 3 樓體適能中心','Ascenseur jusqu’au 3e étage (salle de sport)')}</li><li>${L('逼卡進場後按「我進場了」，畫面下方會倒數','Après avoir badgé, touche « Je suis entré » : un compte à rebours s’affiche')}</li><li>${L('出場不要超過買的時數，超過可能要補錢','Ne dépasse pas la durée achetée, sinon supplément possible')}</li></ol><div class="row"><button class="btn g" data-gym="1">${I.rcpt}${L('給櫃檯看','Pour le comptoir')}</button><button class="btn" data-in="1">${I.gym}${L('我進場了','Je suis entré')}</button></div><div class="row" style="margin-top:6px">${BTN([I.map,L('地圖','Carte'),G('平鎮國民運動中心 '+GYM)])}${BTN([I.route,L('帶我去','Y aller'),'https://www.google.com/maps/dir/?api=1&travelmode=transit&destination='+encodeURIComponent('平鎮國民運動中心 '+GYM)])}</div>`
+ :`<p>${L(t.bz,t.bf)}</p>${t.b.length?`<div class="row">${t.b.map(BTN).join('')}</div>`:''}`;
+const TIPS=[
+ {ic:'bus',tc:'#5b4692',z:'從家裡出門',f:'Sortir de la maison',sz:'709 公車和捷運',sf:'Bus 709 et métro',bz:'走到公車站搭 709，再轉捷運去要去的地方。',bf:'Prends le bus 709, puis le métro jusqu’à ta destination.',b:[[I.bus,L('709 公車','Bus 709'),G('709 公車 龍潭')]]},
+ {ic:'card',tc:'#24838c',z:'悠遊卡',f:'Carte EasyCard',sz:'公車捷運都刷它',sf:'Pour bus et métro',bz:'公車上車、下車都要刷，捷運進出站也刷。餘額不夠可以在超商加值。',bf:'On badge en montant et en descendant du bus. Recharge en supérette.',b:[[I.map,L('附近超商','Supérette proche'),G('7-ELEVEN')]]},
+ {ic:'rcpt',tc:'#8a6a2f',z:'載具',f:'Code e-facture',sz:'結帳時店員會問',sf:'Demandé à la caisse',carrier:1},
+ {ic:'car',tc:'#b3623f',z:'叫車',f:'Taxi',sz:'用 Uber',sf:'Avec Uber',bz:'用 Uber 最簡單，目的地可以直接貼這頁的地址。',bf:'Uber est le plus simple, colle l’adresse depuis cette page.',b:[[I.out,L('開 Uber','Ouvrir Uber'),'https://m.uber.com/']]},
+ {ic:'gym',tc:'#2f7a5a',z:'平鎮國民運動中心',f:'Centre sportif de Pingzhen',sz:'健身房、游泳池',sf:'Salle de sport, piscine',gym:1},
+ {ic:'home',tc:'#2c79b0',z:'住煙波 沁海',f:'Séjour au Lakeshore Qinhai',sz:'1/22 要帶的東西',sf:'À emporter le 22/01',bz:'<b>自己帶：</b>牙刷、牙膏、梳子、刮鬍刀、浴帽，房間不提供<br><b>房間有：</b>洗髮精、沐浴乳、洗手乳、拖鞋、水壺，每層樓有飲水機<br><b>想游泳：</b>帶泳衣、泳褲、泳帽，毛巾拿房間的，泳池在 2 樓<br><b>瑜珈：</b>免費，1/23 早上 8 點到 9 點，山闊館 2 樓，前一天線上報名<br><b>入住 15:00，退房 11:00</b><br>整間飯店禁菸，陽台也不行，罰 12,000',bf:'<b>À apporter :</b> brosse à dents, dentifrice, peigne, rasoir, bonnet de douche (non fournis)<br><b>Dans la chambre :</b> shampoing, gel douche, savon, chaussons, bouteille à remplir à l’étage<br><b>Piscine (2e étage) :</b> maillot et bonnet de bain obligatoires, prendre les serviettes de la chambre<br><b>Yoga gratuit :</b> 23/01 de 8:00 à 9:00, bâtiment Shankuo, 2e étage, inscription en ligne la veille<br><b>Arrivée 15:00, départ 11:00</b><br>Interdit de fumer partout, balcon compris (12 000 NT$)',b:[[I.map,L('地圖','Carte'),G('煙波大飯店花蓮太魯閣 沁海')],[I.phone,L('飯店 03 861 2000','Hôtel 03 861 2000'),'tel:038612000']]},
+ {ic:'chat',tc:'#2c79b0',z:'給店員看',f:'Montrer au vendeur',sz:'點一下放大中文',sf:'Touche pour agrandir',phr:1},
+ {ic:'sos',tc:'#a0465a',z:'緊急',f:'Urgence',sz:'Shanety、警察、救護車',sf:'Shanety, police, ambulance',bz:'有事先打給 Shanety：0965 728 917。報警打 110，救護車和火災打 119。',bf:'Appelle d’abord Shanety : 0965 728 917. Police : 110. Ambulance et pompiers : 119.',b:[[I.phone,L('110 警察','110 Police'),'tel:110'],[I.phone,L('119 救護車','119 Ambulance'),'tel:119'],[I.phone,L('打給 Shanety 0965 728 917','Appeler Shanety 0965 728 917'),'tel:0965728917']]}
+];
+$('#v-tips').innerHTML=`<div class="vt"><h2>${L('提示','Conseils')}</h2><p>${L('給 Mael 自己出門用','Pour sortir seul')}</p></div><div class="tipg">${TIPS.map((t,i)=>`<details class="tip" style="--i:${i};--tc:${t.tc}"${i?'':' open'}><summary><span class="ic">${I[t.ic]}</span><span><b>${L(t.z,t.f)}</b><small>${L(t.sz,t.sf)}</small></span></summary><div class="bd2">${tipBody(t)}</div></details>`).join('')}</div>`;
+const ov=$('#ov');
+$('#v-tips').addEventListener('click',e=>{const bar=e.target.closest('[data-bar]'),b=e.target.closest('[data-p]');if(!bar&&!b)return;ov.classList.toggle('light',!!bar);$('#ovx').innerHTML=bar?BAR:'';$('#ovt').innerHTML=bar?L('手機條碼載具','Code de facture électronique'):b.dataset.p;ov.hidden=false});
+ov.onclick=()=>{ov.hidden=true};
+/* gym counter card + timer */
+let gh=2;try{gh=+localStorage.getItem('gymH')||2}catch(e){}
+const gov=$('#gov'),gc=$('#gchip');
+const openGov=()=>{gov.innerHTML=`<p class="say">您好，我要使用<br>3 樓體適能中心 <em>${gh}</em> 小時，<br>發票請存載具，謝謝！</p><div class="hr"><button data-h="-1" aria-label="少一小時">−</button><span>${L('先選小時，再給櫃檯看','Choisis les heures, puis montre l’écran')}</span><button data-h="1" aria-label="多一小時">＋</button></div>${BAR}<small>${L('載具條碼','Code e-facture')}</small><button class="x" data-x="1">${L('關閉','Fermer')}</button>`;gov.hidden=false};
+gov.addEventListener('click',e=>{const h=e.target.closest('[data-h]');if(h){gh=Math.max(1,Math.min(4,gh+ +h.dataset.h));try{localStorage.setItem('gymH',gh)}catch(_){}gov.querySelector('.say em').textContent=gh;return}if(e.target.closest('[data-x]'))gov.hidden=true});
+let gEnd=0;try{gEnd=+localStorage.getItem('gymEnd')||0}catch(e){}
+const hhmm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const gTick=()=>{if(!gEnd||Date.now()>gEnd+36e5){gc.hidden=true;return}const m=Math.round((gEnd-Date.now())/6e4);gc.hidden=false;gc.classList.toggle('late',m<=15);gc.innerHTML=`${I.gym}<span>${m>0?L(hhmm(gEnd)+' 前出場 · 剩 '+m+' 分','Sortie avant '+hhmm(gEnd)+' · '+m+' min'):L('時間到了，該出場囉','C’est l’heure de sortir')}</span><button data-gx="1">${L('結束','Fini')}</button>`};
+gc.addEventListener('click',e=>{if(e.target.closest('[data-gx]')){gEnd=0;try{localStorage.removeItem('gymEnd')}catch(_){}gTick()}});
+$('#v-tips').addEventListener('click',e=>{if(e.target.closest('[data-gym]'))openGov();if(e.target.closest('[data-in]')){gEnd=Date.now()+gh*36e5;try{localStorage.setItem('gymEnd',gEnd)}catch(_){}gTick()}});
+setInterval(gTick,30000);gTick();
+
+/* alternatives */
+const AC={eat:['#b3623f','#4c2236',I.bowl,L('吃','Manger')],play:['#33896f','#143846',I.paw,L('玩','Visiter')],cafe:['#9a7a3c','#3a2a1c',I.cup,L('咖啡','Café')],spa:['#3753a6','#17204b',I.spa,L('泡湯','Bains')]};
+const ALT=[
+ ['eat','四季花月火鍋','Fondue Shiki Kagetsu','松山 復興北路，17:30 到凌晨 1 點','Songshan, 17:30 à 1:00','四季花月 火鍋 復興北路'],
+ ['eat','六必居 總店','Liubiju','板橋，晚餐要訂位','Banqiao, sur réservation','六必居 總店 板橋 中山路一段158號'],
+ ['eat','炸鷄大獅 龍潭百年店','Poulet frit Dashi','龍潭 中豐路，10:00 到凌晨 1 點，只收現金','Longtan, 10:00 à 1:00, espèces','炸鷄大獅 龍潭百年店 中豐路355號'],
+ ['eat','胖達讚蒜香豆乾','Tofu séché à l’ail','龍潭 中正路，只收現金','Longtan, espèces','胖達讚蒜香豆乾 龍潭店 中正路179號'],
+ ['eat','蒔野鍋物plus','Fondue Shiye Plus','龍潭 北龍路，火鍋，11:30 開','Longtan, fondue, dès 11:30','https://maps.app.goo.gl/KyYzgdCsXLhs5cPV7?g_st=ic'],
+ ['eat','軟木塞義法小館','Bistro Corks','龍潭 中豐路，義法料理，可以訂位','Longtan, bistro franco italien, réservation possible','https://maps.app.goo.gl/8pDKgzyXNLYjbzHz7?g_st=ic'],
+ ['eat','村窯 拿坡里披薩','Pizzeria Forno del Villaggio','龍潭 紅橋路，週二週三公休，入口小','Longtan, fermé mar. et mer., entrée étroite','https://maps.app.goo.gl/2ipVtAZkN1TmVsqq9?g_st=ic'],
+ ['eat','喜魚 酸菜魚 龍潭店','Poisson au chou acide Xiyu','龍潭 龍元路，最後點餐 20:30','Longtan, dernière commande 20:30','https://maps.app.goo.gl/LAB6qQUDCfu6R3pp9?g_st=ic'],
+ ['cafe','CoffeeX 無咖啡因咖啡','Café déca CoffeeX','龍潭 聖亭路，11:30 開','Longtan, dès 11:30','https://maps.app.goo.gl/tHoKyoYyPs2Ht5F56?g_st=ic'],
+ ['eat','好樂迪 唱歌晚餐','Karaoké Holiday + dîner','週日到週四 17:30 到 20:00 進場，$980 四菜一鍋飯一壺飲料，送唱 2 小時，另加一成服務費','Dim. à jeu., entrée 17:30 à 20:00 : 980 NT$, 4 plats, riz et boisson, 2 h de karaoké offertes, +10 %','好樂迪 通化店 基隆路二段111號'],
+ ['play','看電影','Cinéma','有空檔再看，時間還沒定','Si on a un créneau','',],
+ ['spa','魚飛溫泉會館','Sources Yufei','龍潭','Longtan','魚飛溫泉會館 龍潭']
+];
+/* shared picks: a Google Sheet behind an Apps Script web app. Anyone can read, writing needs the password */
+const API='';
+AC.other=['#5d6b8a','#202a44',I.star,L('其他','Autre')];
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LSG=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
+const LSS=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let PICKS=LSG('tripPicks',[]);
+const pw=()=>LSG('tripPw','');
+const BASE=ALT.map((a,i)=>({id:'a'+i,cat:a[0],z:a[1],f:a[2],dz:a[3],df:a[4],q:a[5]}));
+const ov2=id=>PICKS.find(r=>r.id===id)||{};
+const allAlt=()=>BASE.map(b=>{const o=ov2(b.id);return {...b,day:+o.day||0,del:o.del==='1'}})
+ .concat(PICKS.filter(r=>/^u/.test(r.id)).map(r=>({id:r.id,cat:AC[r.cat]?r.cat:'other',z:r.name,f:r.name,dz:r.note||'',df:r.note||'',q:r.url||'',day:+r.day||0,del:r.del==='1',mine:1})))
+ .filter(a=>!a.del);
+const pickItems=d=>allAlt().filter(a=>a.day===d).map(a=>it(L('有空','Libre'),a.z,a.f,a.q,a.dz||'從備選排進來',a.df||'Depuis les options','idea'));
+const DAYS=D.map(o=>o.d);
+let curF='all',newCat='eat';
+const altCard=(a,i)=>{const c=AC[a.cat];return `<article class="alt${a.mine?' new':''}" data-k="${a.cat}" data-id="${a.id}" style="--i:${i};--c1:${c[0]};--c2:${c[1]}"${curF!=='all'&&curF!==a.cat?' hidden':''}>${c[2].replace('<svg','<svg class="bg"')}${a.day?`<span class="dy">1/${a.day}</span>`:''}<span class="k">${c[3]}</span><b>${a.mine?esc(a.z):L(a.z,a.f)}</b>${a.dz?`<p>${a.mine?esc(a.dz):L(a.dz,a.df)}</p>`:'<p></p>'}<div class="ab">${a.q?`<a class="btn" href="${esc(/^https:/.test(a.q)?a.q:G(a.q))}" target="_blank" rel="noopener">${I.map}${L('地圖','Carte')}</a>`:''}<button class="btn" data-pick="${a.id}">${I.cal}${a.day?L('改日期','Changer'):L('排到哪天','Planifier')}</button></div></article>`};
+const altHTML=()=>{const A=allAlt();return `<div class="flt" role="group"><button data-f="all" aria-pressed="${curF==='all'}">${L('全部','Tout')}</button>${Object.entries(AC).filter(([key])=>A.some(a=>a.cat===key)).map(([key,a])=>`<button data-f="${key}" aria-pressed="${curF===key}">${a[3]}</button>`).join('')}</div><div class="altg">${A.map(altCard).join('')}</div>`};
+const catBtns=()=>Object.entries(AC).map(([key,a])=>`<button type="button" data-c="${key}" aria-pressed="${newCat===key}">${a[3]}</button>`).join('');
+$('#v-alt').innerHTML=`<div class="vt"><h2>${L('備選','En option')}</h2><p>${L('有空檔再挑','Si on a du temps')}</p></div>
+<form class="addc" id="addf" autocomplete="off"><h4>${L('加一個地方','Ajouter un lieu')}</h4><p class="s">${L('貼上 Google 地圖的連結，店名會自己帶出來，帶不出來就自己打。','Colle un lien Google Maps, le nom se remplit tout seul (sinon tape-le).')}</p>
+<input class="fld" id="af-u" type="url" inputmode="url" placeholder="${'https://maps.app.goo.gl/…'}">
+<input class="fld" id="af-n" maxlength="80" placeholder="店名 / Nom">
+<input class="fld" id="af-o" maxlength="120" placeholder="備註（可不填）/ Note">
+<div class="cats" id="af-c">${catBtns()}</div>
+<input class="fld" id="af-p" type="password" inputmode="numeric" placeholder="密碼 / Mot de passe"${pw()?' hidden':''}>
+<div class="go2"><button class="btn pri" type="submit">${I.star}${L('加進備選','Ajouter')}</button><span class="msg" id="af-m"></span></div></form>
+<div id="altw">${altHTML()}</div>`;
+const msg=(t,bad)=>{const m=$('#af-m');m.innerHTML=t;m.classList.toggle('bad',!!bad)};
+const redraw=()=>{$('#altw').innerHTML=altHTML();show(k,0);};
+const local=!API;
+if(local)msg(L('還沒連上共用清單，先存在這支手機','Pas encore partagé : enregistré sur ce téléphone'));
+const pull=async()=>{if(!API)return;try{const j=await (await fetch(API+'?a=list&t='+Date.now(),{credentials:'omit'})).json();if(j&&j.ok){PICKS=j.rows||[];LSS('tripPicks',PICKS);redraw()}}catch(e){}};
+const push=async(row,p)=>{if(!API){const i=PICKS.findIndex(r=>r.id===row.id);if(i<0)PICKS.push(row);else PICKS[i]={...PICKS[i],...row};LSS('tripPicks',PICKS);redraw();return {ok:true}}
+ try{const r=await fetch(API,{method:'POST',body:JSON.stringify({pw:p||pw(),row}),credentials:'omit'});const j=await r.json();if(j.ok){if(p)LSS('tripPw',p);PICKS=j.rows||PICKS;LSS('tripPicks',PICKS);redraw()}return j}catch(e){return {ok:false,err:'net'}}};
+const errTxt=j=>j.err==='pw'?L('密碼不對','Mot de passe incorrect'):L('沒存到，等一下再試','Échec, réessaie plus tard');
+let rT=0;
+$('#af-u').addEventListener('input',e=>{clearTimeout(rT);const u=e.target.value.trim();if(!/^https:\/\//.test(u)||!API||$('#af-n').value)return;rT=setTimeout(async()=>{msg(L('找店名中…','Recherche du nom…'));try{const j=await (await fetch(API+'?a=resolve&u='+encodeURIComponent(u),{credentials:'omit'})).json();if(j&&j.name&&!$('#af-n').value){$('#af-n').value=j.name;msg('')}else msg(L('找不到店名，請自己打','Nom introuvable, tape-le'))}catch(x){msg(L('找不到店名，請自己打','Nom introuvable, tape-le'))}},500)});
+$('#af-c').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;newCat=b.dataset.c;$('#af-c').innerHTML=catBtns()});
+$('#addf').addEventListener('submit',async e=>{e.preventDefault();const u=$('#af-u').value.trim(),n=$('#af-n').value.trim(),o=$('#af-o').value.trim(),p=$('#af-p').hidden?'':$('#af-p').value.trim();
+ if(!n){msg(L('請填店名','Il faut un nom'),1);return}if(u&&!/^https:\/\//.test(u)){msg(L('連結要是 https 開頭','Le lien doit commencer par https'),1);return}if(API&&!pw()&&!p){msg(L('請輸入密碼','Mot de passe ?'),1);$('#af-p').hidden=false;return}
+ msg(L('存檔中…','Enregistrement…'));const j=await push({id:'u'+Date.now().toString(36),name:n,note:o,cat:newCat,url:u,day:'',del:''},p);
+ if(j.ok){['af-u','af-n','af-o','af-p'].forEach(x=>$('#'+x).value='');if(pw())$('#af-p').hidden=true;msg(L('加好了','Ajouté !'))}else{msg(errTxt(j),1);if(j.err==='pw'){LSS('tripPw','');$('#af-p').hidden=false}}});
+const sh=$('#sheet');
+const openPick=id=>{const a=allAlt().find(x=>x.id===id);if(!a)return;
+ sh.innerHTML=`<div><h4>${a.mine?esc(a.z):L(a.z,a.f)}</h4><p>${L('點一天排進行程，再點一次可以換。','Choisis un jour, il s’ajoute au programme.')}</p>
+ <div class="dgrid">${DAYS.map(d=>`<button data-dd="${d}" aria-pressed="${a.day===d}"><b>${d}</b><small>${L(WD[wd(d)].slice(1),WF[wd(d)])}</small></button>`).join('')}</div>
+ ${API&&!pw()?`<input class="fld" id="sh-p" type="password" inputmode="numeric" placeholder="密碼 / Mot de passe">`:''}
+ <div class="row">${a.day?`<button class="btn" data-dd="0">${L('拿掉日期','Retirer la date')}</button>`:''}${a.mine?`<button class="btn" data-rm="1">${L('從備選刪掉','Supprimer')}</button>`:''}<button class="btn g" data-x="1">${L('關閉','Fermer')}</button></div><div class="msg" id="sh-m"></div></div>`;
+ sh.dataset.id=id;sh.hidden=false};
+const shSave=async row=>{const pe=$('#sh-p'),p=pe?pe.value.trim():'';if(API&&!pw()&&!p){$('#sh-m').innerHTML=L('請輸入密碼','Mot de passe ?');return}
+ $('#sh-m').innerHTML='';const j=await push(row,p);if(j.ok)sh.hidden=true;else{$('#sh-m').innerHTML=errTxt(j);if(j.err==='pw')LSS('tripPw','')}};
+sh.addEventListener('click',e=>{if(e.target===sh||e.target.closest('[data-x]')){sh.hidden=true;return}const id=sh.dataset.id,b=e.target.closest('[data-dd],[data-rm]');if(!b)return;
+ if(b.dataset.rm){if(confirm('刪掉這個地方？ / Supprimer ?'))shSave({id,del:'1'});return}
+ const d=+b.dataset.dd;shSave(/^u/.test(id)?{id,day:d?String(d):''}:{id,day:d?String(d):'',del:''})});
+$('#v-alt').addEventListener('click',e=>{const p=e.target.closest('[data-pick]');if(p){openPick(p.dataset.pick);return}const b=e.target.closest('[data-f]');if(!b)return;curF=b.dataset.f;document.querySelectorAll('#altw .flt button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('#altw .alt').forEach(a=>a.hidden=curF!=='all'&&a.dataset.k!==curF)});
+pull();setInterval(()=>{if(!document.hidden&&sh.hidden)pull()},60000);
+
+/* tabs */
+const TB=[['v-today',I.home,L('今天','Aujourd’hui')],['v-days',I.cal,L('行程','Jours')],['v-fly',I.plane,L('航班','Vols')],['v-map',I.map,L('地圖','Carte')],['v-tips',I.tip,L('提示','Conseils')],['v-alt',I.star,L('備選','Options')]];
+$('#tabs').insertAdjacentHTML('beforeend',TB.map((t,i)=>`<button role="tab" data-t="${i}" aria-controls="${t[0]}">${t[1]}${t[2]}</button>`).join(''));
+const tab=i=>{document.querySelectorAll('.view').forEach((v,j)=>v.classList.toggle('on',v.id===TB[i][0]));document.querySelectorAll('[role=tab]').forEach((b,j)=>b.setAttribute('aria-selected',j===i));$('#ind').style.transform=`translateX(${i*100}%)`;window.scrollTo({top:0})};
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)tab(+b.dataset.t)});
+
+/* stars, countdown */
+$('#stars').insertAdjacentHTML('beforeend',Array.from({length:36},(_,i)=>{const s=i%6===0?2:1;return `<i style="left:${(i*61+17)%100}%;top:${(i*37+11)%95}%;width:${s}px;height:${s}px;--d:${2.2+(i%5)*.6}s;--w:${(i%7)*.5}s"></i>`}).join(''));
+const now=new Date(),t0=new Date(2027,0,13),t1=new Date(2027,0,25),day=864e5;
+const diff=Math.ceil((t0-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/day);
+let start=0;
+if(diff>0)$('#cd').innerHTML=L('還有 '+diff+' 天','J-'+diff);
+else if(now<=new Date(2027,0,25,23,59)){const n=Math.floor((now-t0)/day);start=n;$('#cd').innerHTML=L('第 '+(n+1)+' 天','Jour '+(n+1))}
+else $('#cd').innerHTML=L('回憶','Souvenirs');
+
+/* toggles */
+const sync=()=>{const b=document.body;document.querySelectorAll('button[data-l]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===b.dataset.l));document.querySelectorAll('button[data-v]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===b.dataset.v));document.documentElement.lang=b.dataset.l==='fr'?'fr':'zh-Hant'};
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.l)document.body.dataset.l=t.dataset.l;if(t.dataset.v)document.body.dataset.v=t.dataset.v;sync()});
+/* today view */
+const flat=A=>A.flatMap(x=>x.sp?x.sp:[x]);
+const BK=D.flatMap((o,i)=>flat(o.x).filter(x=>x.st==='ok'||x.st==='todo').map(x=>({o,i,x})));
+const bkRow=({o,i,x})=>`<button class="bk" data-go="${i}"><span class="dt">1/${o.d}</span><b>${x.tr?L(x.no+' '+x.a+' → '+x.b,x.nf+' '+x.af+' → '+x.bf):L(x.z,x.f)}</b><span class="st ${x.st}">${ST[x.st]}</span></button>`;
+const todo=BK.filter(b=>b.x.st==='todo'),done=BK.filter(b=>b.x.st==='ok');
+const td=new Date(now.getFullYear(),now.getMonth(),now.getDate()),plan=new Date(2026,11,17);
+const ring=(i,target,c,z,f,sz,sf)=>{const n=Math.max(0,Math.ceil((target-td)/day)),tot=Math.max(1,(target-plan)/day),p=Math.min(1,1-n/tot);return `<div class="ringc" style="--i:${i};--c1:${C[c].c[0]};--c2:${C[c].c[1]}"><svg viewBox="0 0 76 76"><circle class="tr" cx="38" cy="38" r="34"/><circle class="pr" cx="38" cy="38" r="34" data-p="${p}"/></svg><div class="n">${n}<small>${L('天','JOURS')}</small></div><b>${L(z,f)}</b><p>${L(sz,sf)}</p></div>`};
+let top='';
+if(start>0||(diff<=0&&now<=new Date(2027,0,25,23,59))){const o=D[start],c=C[o.c],hm=now.getHours()*60+now.getMinutes();const nx=flat(o.x).filter(x=>!x.go).find(x=>{const m=/^(\d\d):(\d\d)/.exec(x.t||x.t1||'');return m&&(+m[1]*60+ +m[2])>=hm});
+ top=`<div class="nowc" style="--c1:${c.c[0]};--c2:${c.c[1]}"><span class="k">${L('今天 1/'+o.d+' · '+c.z,'Aujourd’hui '+o.d+'/01 · '+c.f)}</span><b>${L(o.z,o.f)}</b><div class="nx">${nx?L('接下來 '+(nx.t||nx.t1)+' ','Ensuite '+(nx.t||nx.t1)+' ')+(nx.tr?L(nx.no,nx.nf):L(nx.z,nx.f)):L('今天的行程都走完了','Fini pour aujourd’hui')}</div><div class="quick"><button class="btn" data-go="${start}">${I.cal}${L('看今天行程','Voir la journée')}</button><a class="btn" href="${wx(c,o.d)}" target="_blank" rel="noopener">${I.sun}${L(c.z+'天氣','Météo')}</a></div></div>`}
+else top=`<div class="rings">${ring(0,t0,'hl','Mael 抵達','Mael arrive','1 月 13 日','13 janvier')}${ring(1,new Date(2027,0,15),'tp','生日','Anniversaire','1 月 15 日','15 janvier')}</div>`;
+$('#v-today').innerHTML=`<div class="vt"><h2>${L('今天','Aujourd’hui')}</h2><p>${L(now.getMonth()+1+' 月 '+now.getDate()+' 日',now.getDate()+'/'+(now.getMonth()+1))}</p></div>${top}
+<div class="sec"><h4>${L('訂位進度','Réservations')}<span class="c">${done.length} / ${BK.length}</span></h4><div class="bar"><i style="--w:0%" data-w="${Math.round(done.length/BK.length*100)}%"></i></div>
+<h4>${L('還沒訂','À réserver')}<span class="c">${todo.length}</span></h4>${todo.map(bkRow).join('')}
+<details class="oklist"><summary>${L('已訂 '+done.length+' 項，點開看','Déjà réservé : '+done.length)}</summary>${done.map(bkRow).join('')}</details></div>`;
+$('#v-today').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){tab(1);show(+b.dataset.go,0)}});
+const anim=()=>requestAnimationFrame(()=>{document.querySelectorAll('.ringc .pr').forEach(c=>c.style.strokeDashoffset=214*(1-c.dataset.p));document.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w)});
+tab(0);show(start,0);anim();
+}
+</script>
+</body>
+</html>
