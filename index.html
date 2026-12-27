@@ -593,7 +593,7 @@ const ALT=[
  ['spa','魚飛溫泉會館','Sources Yufei','龍潭','Longtan','魚飛溫泉會館 龍潭']
 ];
 /* shared picks: a Google Sheet behind an Apps Script web app. Anyone can read, writing needs the password */
-const API='';
+const API='https://script.google.com/macros/s/AKfycbyCejeyU1BwlT0b5F7Ak_m7A4vdTTGTNlZDiC1r6ieaIG4lRhSTqpbeDlVNjDCI36WK/exec';
 AC.other=['#5d6b8a','#202a44',I.star,L('其他','Autre')];
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LSG=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
