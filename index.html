@@ -19,7 +19,7 @@
 <meta name="twitter:image" content="https://shanetyzhen.github.io/bday-trip/banner-2.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="生日之旅">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -327,9 +327,23 @@ svg{display:block}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rt{stroke-dashoffset:0}}
 
 /* keep content clear of the status bar / notch (0 in normal Safari) */
-.hd{padding-top:calc(18px + env(safe-area-inset-top))}
-.ov{padding-top:calc(30px + env(safe-area-inset-top))}
-.gov{padding-top:calc(24px + env(safe-area-inset-top))}
+.hd{padding-top:calc(18px + env(safe-area-inset-top,0px))}
+.ov{padding-top:calc(30px + env(safe-area-inset-top,0px))}
+.gov{padding-top:calc(24px + env(safe-area-inset-top,0px))}
+/* Home Screen app (same fix as the xmas site): iOS lays a home screen app out one status bar too short and leaves the rest unpainted
+   unless the document is as tall as the screen, so html gets that height and the page colour. Works for an icon added with the
+   translucent bar (inset = status bar) and with the solid bar (inset = 0). iOS also blurs about 38px under the status bar, so the
+   header starts below that, but only when the page really sits under the bar (inset > 0). */
+@media (display-mode: standalone){
+ html{min-height:min(100lvh,calc(100% + env(safe-area-inset-top,0px)));background:var(--bg);overscroll-behavior:none}
+ body{background:var(--bg);min-height:inherit}
+ .app{min-height:min(100lvh,calc(100dvh + env(safe-area-inset-top,0px)))}
+}
+@supports (padding-top:calc(20px * sign(1px))){@media (display-mode: standalone){
+ .hd{padding-top:calc(18px + env(safe-area-inset-top,0px) + 20px * sign(env(safe-area-inset-top,0px)))}
+ .ov{padding-top:calc(30px + env(safe-area-inset-top,0px) + 20px * sign(env(safe-area-inset-top,0px)))}
+ .gov{padding-top:calc(24px + env(safe-area-inset-top,0px) + 20px * sign(env(safe-area-inset-top,0px)))}
+}}
 </style>
 </head>
 <body data-l="zh" data-v="all">
