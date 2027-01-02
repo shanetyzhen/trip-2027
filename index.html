@@ -356,6 +356,8 @@ svg{display:block}
 .ebtn svg{width:13px;height:13px}
 .ebtn[aria-pressed=true]{color:var(--gold);border-color:rgba(216,181,109,.5)}
 .ectl{display:flex;gap:5px;margin-top:5px;flex-wrap:wrap}
+.go>div{flex-wrap:wrap}.go .ectl{flex-basis:100%;margin-top:2px}
+.split>.ectl{margin:6px 0 0 48px}
 .ectl button{display:inline-flex;align-items:center;justify-content:center;min-width:30px;min-height:26px;padding:0 8px;border-radius:9px;border:1px solid rgba(216,181,109,.3);color:var(--gold2);font-size:11px;background:rgba(7,12,23,.45)}
 .ectl button svg{width:13px;height:13px}
 .tl .hid{opacity:.45}
@@ -547,7 +549,7 @@ let k=0;
 var EDIT=false;
 const ectl=x=>EDIT&&x._k?`<span class="ectl">${x._sub?'':`<button data-up="${x._k}" aria-label="上移">↑</button><button data-dn="${x._k}" aria-label="下移">↓</button>`}${x.sp?'':`<button data-ee="${x._k}" aria-label="編輯">${I.ed}</button>`}</span>`:'';
 const row=(x,c,i)=>{
- if(x.go)return `<li class="go${x._hid?' hid':''}" style="--i:${i}"><span></span><div>${GO[x.go]}<span>${L(x.z,x.f)}</span></div>${ectl(x)}</li>`;
+ if(x.go)return `<li class="go${x._hid?' hid':''}" style="--i:${i}"><span></span><div>${GO[x.go]}<span>${L(x.z,x.f)}</span>${ectl(x)}</div></li>`;
  const st=x.st?`<span class="st ${x.st}">${ST[x.st]}</span>`:'';
  if(x.tr)return `<li class="it ${c}${x._hid?' hid':''}" style="--i:${i}"><time>${x.t1}</time><div><div class="tk"><span class="no">${L(x.no,x.nf)}</span><span>${P(x.a,x.af,x.qa)} ${x.t1} → ${x.t2} ${P(x.b,x.bf,x.qb)}</span>${st}</div>${x.dz?`<div class="ds" style="margin-top:4px">${L(x.dz,x.df)}</div>`:''}${ectl(x)}</div></li>`;
  return `<li class="it ${c}${x._hid?' hid':''}" style="--i:${i}"><time>${x.t}</time><div><div class="nm">${P(x.z,x.f,x.q)}${st}</div>${x.dz?`<div class="ds">${L(x.dz,x.df)}</div>`:''}${ectl(x)}</div></li>`;
