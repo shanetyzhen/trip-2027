@@ -19,7 +19,7 @@
 <meta name="twitter:image" content="https://shanetyzhen.github.io/bday-trip/banner-2.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="生日之旅">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -325,6 +325,11 @@ svg{display:block}
 .ind{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/6);border-radius:20px;background:rgba(216,181,109,.12);transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rt{stroke-dashoffset:0}}
+
+/* keep content clear of the status bar / notch (0 in normal Safari) */
+.hd{padding-top:calc(18px + env(safe-area-inset-top))}
+.ov{padding-top:calc(30px + env(safe-area-inset-top))}
+.gov{padding-top:calc(24px + env(safe-area-inset-top))}
 </style>
 </head>
 <body data-l="zh" data-v="all">
