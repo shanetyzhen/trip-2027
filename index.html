@@ -344,6 +344,12 @@ svg{display:block}
  .ov{padding-top:calc(30px + env(safe-area-inset-top,0px) + 20px * sign(env(safe-area-inset-top,0px)))}
  .gov{padding-top:calc(24px + env(safe-area-inset-top,0px) + 20px * sign(env(safe-area-inset-top,0px)))}
 }}
+/* phone widths: Safari paints the areas behind the clock and its toolbar with the html/body colour, so give them the page's own
+   blue (the darker backdrop stays on wide screens), and fade the glows out before the top and bottom edges so no seam shows */
+@media (max-width:469px){
+ html,body{background:var(--bg)}
+ .aur{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 90px,#000 calc(100% - 90px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 90px,#000 calc(100% - 90px),transparent 100%)}
+}
 </style>
 </head>
 <body data-l="zh" data-v="all">
