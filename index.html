@@ -364,6 +364,8 @@ svg{display:block}
 .eex{margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line)}
 .eex .eh{margin:12px 0 4px;font-size:10px;color:var(--mute);letter-spacing:.06em}
 #esheet select.fld{appearance:none;-webkit-appearance:none}
+.tk .seat{font-size:11px;color:var(--gold2);letter-spacing:.04em}
+.nm .l2{margin-left:8px;font-size:10px;color:var(--gold2);border-bottom:1px solid rgba(216,181,109,.35);text-decoration:none;white-space:nowrap}
 </style>
 </head>
 <body data-l="zh" data-v="all">
@@ -453,7 +455,7 @@ const ST={ok:L('已訂','Réservé'),todo:L('未訂','Pas réservé'),idea:L('�
 const P=(z,f,q)=>q?`<a class="pl" href="${/^https:/.test(q)?q:G(q)}" target="_blank" rel="noopener">${L(z,f)}${pin}</a>`:`<span class="np">${L(z,f)}</span>`;
 const it=(t,z,f,q,dz,df,st)=>({t,z,f,q,dz,df,st});
 const go=(k,z,f)=>({go:k,z,f});
-const tr=(no,nf,t1,a,af,qa,t2,b,bf,qb,st,dz,df)=>({tr:1,no,nf,t1,a,af,qa,t2,b,bf,qb,st,dz,df});
+const tr=(no,nf,t1,a,af,qa,t2,b,bf,qb,st,dz,df,se,sf)=>({tr:1,no,nf,t1,a,af,qa,t2,b,bf,qb,st,dz,df,se,sf});
 const sp=(s,m,nz,nf)=>({sp:[s,m],nz,nf});
 const WD=['週日','週一','週二','週三','週四','週五','週六'],WF=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
 const work=(dz,df)=>sp(it(L('白天','Journée'),'上班','Au travail','','晚上回龍潭','Retour à Longtan le soir'),it(L('白天','Journée'),'自由活動','Libre','',dz||'出門可以看提示頁',df||'Voir l’onglet Conseils pour sortir'),'這天分頭，晚上再會合','Chacun sa journée, on se retrouve le soir');
@@ -464,6 +466,7 @@ const D=[
   it(L('白天','Journée'),'休息、倒時差','Repos, décalage horaire','','',''),
   it('12:00','胖達讚蒜香豆乾','Tofu séché à l’ail Pangdazan','胖達讚蒜香豆乾 龍潭店 中正路179號','午餐，龍潭中正路，只收現金','Déjeuner, Longtan, espèces uniquement',''),
   it('','炸鷄大獅 龍潭百年店','Poulet frit Dashi','炸鷄大獅 龍潭百年店 中豐路355號','龍潭中豐路，只收現金','Longtan, espèces uniquement',''),
+  it('','三圓豆花 龍潭店','Douhua Sanyuan','https://maps.app.goo.gl/FPTjD4iC9XEYNuLp7?g_st=ic','龍潭龍興路，只收現金','Longtan, espèces uniquement',''),
   it('','珍煮丹','Thé au lait Zhenzhudan','珍煮丹 桃園龍潭店 北龍路156號','壽星買一送一，先確認 app 有券','Anniversaire : 1 acheté 1 offert, vérifier le coupon dans l’app',''),
   it('16:30','準備回家','On se prépare pour rentrer','','','',''),
   it('17:30','和爸媽吃小山丘火鍋','Fondue Xiaoshanqiu avec mes parents','https://maps.app.goo.gl/6vzPH1VWZNZCfq2v6?g_st=ic','龍潭 華南路一段，自然系火鍋，17:30 是開門第一個時段，要先訂位','Longtan, rue Huanan, fondue. 17:30 est le premier créneau, à réserver','todo')]},
@@ -479,8 +482,8 @@ const D=[
     it('15:00','做指甲','Manucure','台北市大安區敦化南路一段165號','忠孝敦化站 7 號出口走路約 3 分鐘，做到 17:00','Station Zhongxiao Dunhua, sortie 7, 3 min à pied, jusqu’à 17:00','')],
    [go('metro','捷運到南港 約 30 分','Métro vers Nangang, env. 30 min'),
     it('15:00','台北漢來 入住','Hôtel Hanlai Taipei','台北漢來大飯店 經貿一路168號','生日住一晚，隔天早餐 06:30 到 10:00','Nuit d’anniversaire, petit-déjeuner le lendemain de 6:30 à 10:00','ok'),
-    it('15:45','從飯店出發','Départ de l’hôtel','','捷運南港展覽館到忠孝敦化，約 28 分','Métro Nangang Exhibition Center → Zhongxiao Dunhua, env. 28 min',''),
-    it('16:15','I’m donut ? 買甜甜圈','Donuts chez I’m donut ?','I’m donut ? 台北敦化 敦化南路一段188號','買幾個，Shanety 做完指甲剛好可以吃。可能要排 30 分左右','Quelques donuts pour après ma manucure. Parfois env. 30 min de queue',''),
+    it('16:15','從飯店出發','Départ de l’hôtel','','捷運南港展覽館到忠孝敦化，約 28 分','Métro Nangang Exhibition Center → Zhongxiao Dunhua, env. 28 min',''),
+    it('16:45','I’m donut ? 買甜甜圈','Donuts chez I’m donut ?','I’m donut ? 台北敦化 敦化南路一段188號','買幾個，Shanety 做完指甲剛好可以吃','Quelques donuts pour après ma manucure',''),
     it('16:55','指甲店樓下會合','Rendez-vous en bas du salon','台北市大安區敦化南路一段165號','忠孝敦化站 7 號出口走路約 3 分鐘','Station Zhongxiao Dunhua, sortie 7, 3 min à pied','')],
    '15:00 到 17:00 分頭，Mael 入住後來指甲店樓下會合','Séparés de 15:00 à 17:00 : Mael passe à l’hôtel, puis nous rejoint en bas du salon'),
   go('car','17:00 一起叫車到惠安公園 約 15 到 20 分','17:00 taxi ensemble vers le parc Hui’an, env. 15 à 20 min'),
@@ -488,7 +491,7 @@ const D=[
   go('car','計程車到 101 約 10 分','Taxi jusqu’au 101, env. 10 min'),
   it('19:00','隨意鳥地方','Dîner au 101','隨意鳥地方 台北101 85樓','101 的 85 樓，Mael 訂好了','85e étage du 101, réservé par Mael','ok'),
   go('walk','步行 約 5 分','À pied, env. 5 min'),
-  it(L('飯後','Après'),'菲林拍貼 ATT 4 FUN','Photomaton argentique ATT 4 FUN','ATT 4 FUN 台北 信義區 松壽路12號','2 樓空橋，24 小時，吃完飯散步過去拍','2e étage, ouvert 24 h/24, après le dîner',''),
+  {...it(L('飯後','Après'),'菲林拍貼 ATT 4 FUN','Photomaton argentique ATT 4 FUN','ATT 4 FUN 台北 信義區 松壽路12號','2 樓空橋，24 小時，吃完飯散步過去拍','2e étage, ouvert 24 h/24, après le dîner',''),l2:'https://www.threads.com/share/ErS6XbAx6',l2z:'看介紹',l2f:'Voir le post'},
   go('car','計程車回南港漢來 約 20 分','Taxi vers l’hôtel à Nangang, env. 20 min')]},
  {d:16,c:'tn',z:'南下台南',f:'Direction Tainan',tags:[L('高鐵','TGV')],x:[
   it('11:00','台北漢來 退房','Départ de l’hôtel Hanlai','台北漢來大飯店 經貿一路168號','最晚 11:00 退房，早餐吃到 10:00','Départ avant 11:00, petit-déjeuner jusqu’à 10:00',''),
@@ -507,7 +510,7 @@ const D=[
   it('11:00','休日行旅 退房','Départ du Vacay Stay','休日行旅 Vacay Stay Hotel 台南','','',''),
   it(L('白天','Journée'),'台南吃吃喝喝','Gourmandises à Tainan','','','','idea'),
   it(L('離開前','Avant de partir'),'紅磚布丁','Red Brick Pudding','紅磚布丁 台南','離開台南前一定要買，帶回家','À acheter avant de quitter Tainan',''),
-  tr('高鐵 0846','THSR 0846','17:41','台南','Tainan','高鐵台南站','19:07','新竹','Hsinchu','高鐵新竹站','ok','2 車 5D、5E，上車前先取票','Voiture 2, places 5D et 5E'),
+  tr('高鐵 0846','THSR 0846','17:41','台南','Tainan','高鐵台南站','19:07','新竹','Hsinchu','高鐵新竹站','ok','上車前先取票','Retirer les billets avant de monter','2 車 5D、5E','Voiture 2, places 5D et 5E'),
   go('car','家人到新竹高鐵站接','La famille vient nous chercher')]},
  {d:19,c:'lt',z:'上班日',f:'Jour de travail',tags:[L('分頭','Séparés')],x:[
   work(),
@@ -519,7 +522,7 @@ const D=[
  {d:22,c:'hl',z:'去花蓮',f:'Direction Hualien',tags:[L('看海','Vue mer')],x:[
   it('10:00','準備好出門搭車','Prêts à partir','','','',''),
   go('bus','709 公車轉捷運到板橋','Bus 709 puis métro jusqu’à Banqiao'),
-  tr('普悠瑪 224','Puyuma 224','11:45','板橋','Banqiao','板橋車站','14:32','新城','Xincheng','新城車站','ok','3 車 45、47 號，上車前先取票，在板橋車站買東西帶上火車吃','Voiture 3, places 45 et 47. On achète à manger à la gare de Banqiao pour le train'),
+  tr('普悠瑪 224','Puyuma 224','11:45','板橋','Banqiao','板橋車站','14:32','新城','Xincheng','新城車站','ok','上車前先取票，在板橋車站買東西帶上火車吃','Retirer les billets avant de monter. On achète à manger à la gare de Banqiao pour le train','3 車 45、47 號','Voiture 3, places 45 et 47'),
   it('14:50','飯店接駁車','Navette de l’hôtel','新城車站','免費，1/21 晚上 8 點前打 03 861 2000 預約','Gratuit, à réserver par téléphone avant le 21/01 à 20:00','todo'),
   it('15:00','煙波 沁海 入住','Lakeshore Qinhai','煙波大飯店花蓮太魯閣 沁海','行政豪華海景套房，8 到 12 樓，有陽台。用 Mael 的名字訂的','Suite vue mer avec balcon, étages 8 à 12, au nom de Mael','ok'),
   it(L('晚上','Soir'),'海・燒肉','Yakiniku Umi','海・燒肉 新城鄉','只能訂位','Sur réservation uniquement','todo'),
@@ -539,7 +542,7 @@ const D=[
   go('walk','步行 約 15 分','À pied, env. 15 min'),
   it('19:15','奕順軒','Yishunxuan','奕順軒 礁溪','買奶凍捲','Roulés à la crème',''),
   go('walk','步行 約 5 分到礁溪站','À pied jusqu’à la gare, env. 5 min'),
-  tr('普悠瑪 235','Puyuma 235','19:58','礁溪','Jiaoxi','礁溪車站','21:29','板橋','Banqiao','板橋車站','ok','4 車 1、3 號，上車前先取票','Voiture 4, places 1 et 3')]},
+  tr('普悠瑪 235','Puyuma 235','19:58','礁溪','Jiaoxi','礁溪車站','21:29','板橋','Banqiao','板橋車站','ok','上車前先取票','Retirer les billets avant de monter','4 車 1、3 號','Voiture 4, places 1 et 3')]},
  {d:24,c:'tp',z:'台北散步',f:'Balade à Taipei',tags:[L('拍貼','Photomaton')],x:[
   it('10:20','準備好出門搭車','Prêts à partir','','709 轉捷運','Bus 709 puis métro',''),
   it('11:40','竣師父牛肉麵','Nouilles au bœuf Jun Shifu','竣師父牛肉麵 大安路一段52巷24號','12:00 開，到了先排隊，13:00 前吃完，不能訂位','Ouvre à 12:00 : on fait la queue en arrivant, fini vers 13:00, sans réservation',''),
@@ -550,8 +553,10 @@ const D=[
   go('metro','忠孝新生搭捷運到府中 約 40 分','Métro Zhongxiao Xinsheng → Fuzhong, env. 40 min'),
   it('19:00','和高中同學唱歌','Karaoké avec des amis du lycée','凱悅KTV 板橋店 府中路126號','暫定 19:00 到 22:00，板橋凱悅，府中站附近，包廂還沒訂','Provisoire, 19:00 à 22:00, KTV Kaiyue à Banqiao, près de Fuzhong, salle pas encore réservée','todo')]},
  {d:25,c:'lt',z:'Mael 回法國',f:'Retour en France',tags:[L('晚上起飛','Vol le soir')],ic:'jet',x:[
-  it(L('白天','Journée'),'最後一天','Dernière journée','','還沒排','À définir','idea'),
-  it('15:40','到桃園機場 第二航廈','À l’aéroport, terminal 2','桃園國際機場 第二航廈','建議起飛前 3 小時到','Conseillé : 3 h avant le vol',''),
+  it('12:00','和爸媽吃七彩雲南','Déjeuner yunnanais avec mes parents','https://maps.app.goo.gl/hm6GkjCmMmeBMRP56?g_st=ic','暫定，龍潭店，要再訂位','Provisoire, à Longtan, à réserver','todo'),
+  it('15:00','出門去機場','Départ pour l’aéroport','','','',''),
+  go('car','開車到機場 約 30 分','En voiture jusqu’à l’aéroport, env. 30 min'),
+  it('15:30','到桃園機場 第二航廈','À l’aéroport, terminal 2','桃園國際機場 第二航廈','建議起飛前 3 小時到','Conseillé : 3 h avant le vol',''),
   it('18:40','起飛回巴黎','Décollage vers Paris','','轉機一次，1/26 06:45 到巴黎','Une escale, arrivée 26/01 à 06:45','ok')]}
 ];
 const GO={car:I.car,walk:I.walk,metro:I.metro,train:I.train,bus:I.bus};
@@ -561,8 +566,8 @@ const ectl=x=>EDIT&&x._k?`<span class="ectl">${x._sub?'':`<button data-up="${x._
 const row=(x,c,i)=>{
  if(x.go)return `<li class="go${x._hid?' hid':''}" style="--i:${i}"><span></span><div>${GO[x.go]}<span>${L(x.z,x.f)}</span>${ectl(x)}</div></li>`;
  const st=x.st?`<span class="st ${x.st}">${ST[x.st]}</span>`:'';
- if(x.tr)return `<li class="it ${c}${x._hid?' hid':''}" style="--i:${i}"><time>${x.t1}</time><div><div class="tk"><span class="no">${L(x.no,x.nf)}</span><span>${P(x.a,x.af,x.qa)} ${x.t1} → ${x.t2} ${P(x.b,x.bf,x.qb)}</span>${st}</div>${x.dz?`<div class="ds" style="margin-top:4px">${L(x.dz,x.df)}</div>`:''}${ectl(x)}</div></li>`;
- return `<li class="it ${c}${x._hid?' hid':''}" style="--i:${i}"><time>${x.t}</time><div><div class="nm">${P(x.z,x.f,x.q)}${st}</div>${x.dz?`<div class="ds">${L(x.dz,x.df)}</div>`:''}${ectl(x)}</div></li>`;
+ if(x.tr)return `<li class="it ${c}${x._hid?' hid':''}" style="--i:${i}"><time>${x.t1}</time><div><div class="tk"><span class="no">${L(x.no,x.nf)}</span><span>${P(x.a,x.af,x.qa)} ${x.t1} → ${x.t2} ${P(x.b,x.bf,x.qb)}</span>${st}${x.se?`<span class="seat">${L(x.se,x.sf||x.se)}</span>`:''}</div>${x.dz?`<div class="ds" style="margin-top:4px">${L(x.dz,x.df)}</div>`:''}${ectl(x)}</div></li>`;
+ return `<li class="it ${c}${x._hid?' hid':''}" style="--i:${i}"><time>${x.t}</time><div><div class="nm">${P(x.z,x.f,x.q)}${st}${x.l2?`<a class="l2" href="${x.l2}" target="_blank" rel="noopener">${L(x.l2z,x.l2f)}</a>`:''}</div>${x.dz?`<div class="ds">${L(x.dz,x.df)}</div>`:''}${ectl(x)}</div></li>`;
 };
 const tl=A=>A.map((x,i)=>x.sp?`<li class="split" style="--i:${i}">${[['s','Shanety'],['m','Mael']].map(([c,n],j)=>`<div class="lane ${c}"><span class="who ${c}">${n}</span><ul class="tl">${[].concat(x.sp[j]).filter(y=>EDIT||!y._hid).map(y=>row(y,c,i)).join('')}</ul></div>`).join('')}<p class="sn">${L(x.nz,x.nf)}</p>${ectl(x)}</li>`:row(x,'b',i)).join('');
 const qs=A=>A.flatMap(x=>x.q?[x.q]:x.tr?[x.qa,x.qb]:[]).filter((q,i,a)=>q&&!/^https:/.test(q)&&q!==a[i-1]);
@@ -846,7 +851,7 @@ var HID={},EDITS={};
 function applyEdits(){
  const rows=EROWS();EDITS={};rows.forEach(r=>{if(r.cat==='edit')EDITS[r.id]=r.j});
  const days={};HID={};D.forEach(o=>{days[o.d]=[];HID[o.d]=[]});
- const fix=(y,j)=>{if(j.t!=null&&!y.go&&!y.tr)y.t=esc(j.t);if(j.z!=null&&!y.tr){y.z=esc(j.z);y.f=y.z}if(j.dz!=null&&!y.go){y.dz=esc(j.dz);y.df=y.dz}if(j.h)y._hid=1};
+ const fix=(y,j)=>{if(j.se!=null&&y.tr){y.se=esc(j.se);y.sf=y.se}if(j.t!=null&&!y.go&&!y.tr)y.t=esc(j.t);if(j.z!=null&&!y.tr){y.z=esc(j.z);y.f=y.z}if(j.dz!=null&&!y.go){y.dz=esc(j.dz);y.df=y.dz}if(j.h)y._hid=1};
  D.forEach((o,i)=>JSON.parse(ORIG[i]).forEach((x,n)=>{const j=EDITS[x._k];let d=o.d,ord=n*10;
   if(x.sp)x.sp=x.sp.map(l=>[].concat(l).map(y=>{if(EDITS[y._k])fix(y,EDITS[y._k]);return y}));
   if(j){if(!x.sp){const h=j.h;fix(x,{...j,h:0});if(h)x._hid=1}if(j.d&&days[+j.d])d=+j.d;if(j.o!=null&&isFinite(+j.o))ord=+j.o;else if(d!==o.d)ord=1000}
@@ -865,11 +870,11 @@ const emsg=(t)=>{const m=$('#e-m');if(m)m.innerHTML=t};
 const eErr=j=>j.err==='long'?L('字太多了，縮短一點','Trop long'):j.err==='nopw'?L('請輸入密碼','Mot de passe ?'):errTxt(j);
 const openEdit=(key,dNew)=>{const f=key?findK(key):null;const x=f?f.x:{};const isNew=!key||/^an/.test(key);const cur=key?(EDITS[key]||{}):{};
  const newJ=isNew&&key?(EROWS().find(r=>r.id===key)||{}).j||{}:{};
- const v={t:x.go||x.tr?'':zhOf(x.t||''),z:x.tr?'':zhOf(x.z||''),dz:x.go||x.tr?'':zhOf(x.dz||''),q:isNew?(newJ.q||''):'',d:f?f.o.d:(dNew||D[k].d)};
+ const v={t:x.go||x.tr?'':zhOf(x.t||''),z:x.tr?'':zhOf(x.z||''),dz:x.go?'':zhOf(x.dz||''),se:x.tr?zhOf(x.se||''):'',q:isNew?(newJ.q||''):'',d:f?f.o.d:(dNew||D[k].d)};
  es.innerHTML=`<div><h4>${key?L('編輯這一項','Modifier'):L('新增一項','Ajouter')}</h4><p>${L('改好按存檔，兩支手機都會更新。','Enregistre : les deux téléphones se mettent à jour.')}</p>
  ${x.go||x.tr?'':`<input class="fld" id="e-t" maxlength="20" placeholder="時間 / Heure" value="${esc(v.t)}">`}
  ${x.tr?`<p>${L(x.no,x.nf)}</p>`:`<input class="fld" id="e-z" maxlength="60" placeholder="名稱 / Nom" value="${esc(v.z)}">`}
- ${x.go||x.tr?'':`<input class="fld" id="e-dz" maxlength="150" placeholder="備註 / Note" value="${esc(v.dz)}">`}
+ ${x.tr?`<input class="fld" id="e-se" maxlength="40" placeholder="車廂座位 / Voiture, places" value="${esc(v.se)}">`:''}${x.go?'':`<input class="fld" id="e-dz" maxlength="150" placeholder="備註 / Note" value="${esc(v.dz)}">`}
  ${isNew?`<input class="fld" id="e-q" maxlength="200" placeholder="Google 地圖連結或地址（可不填）/ Lieu" value="${esc(v.q)}">`:''}
  ${x._sub?'':`<select class="fld" id="e-d">${DAYS.map(d=>`<option value="${d}"${d===v.d?' selected':''}>1/${d} ${WD[wd(d)]}</option>`).join('')}</select>`}
  ${API&&!pw()?`<input class="fld" id="e-p" type="password" inputmode="numeric" placeholder="密碼 / Mot de passe">`:''}
@@ -882,7 +887,7 @@ es.addEventListener('click',async e=>{if(e.target===es||e.target.closest('[data-
  else  if(b.dataset.erev){r=await (async()=>{const pe=$('#e-p'),p=pe?pe.value.trim():'';if(API&&!pw()&&!p)return {ok:false,err:'nopw'};return push({id:key,del:'1'},p)})()}
  else if(b.dataset.ehide){if(/^an/.test(key)){if(!confirm('刪掉這一項？ / Supprimer ?'))return;const pe=$('#e-p'),p=pe?pe.value.trim():'';if(API&&!pw()&&!p){emsg(eErr({err:'nopw'}));return}r=await push({id:key,del:'1'},p)}else r=await saveEdit(key,{...es._cur,h:1})}
  else{const g=id=>{const el=$(id);return el?el.value.trim():null};const j={...es._cur};
-  const t=g('#e-t'),z=g('#e-z'),dz=g('#e-dz'),q=g('#e-q'),dd=g('#e-d');
+  const t=g('#e-t'),z=g('#e-z'),dz=g('#e-dz'),q=g('#e-q'),dd=g('#e-d'),se=g('#e-se');if(se!=null&&key&&se!==v.se)j.se=se;
   if(!key){if(!z){emsg(L('請填名稱','Nom ?'));return}const nk='an'+Date.now().toString(36);const day=+dd||D[k].d;const last=(D.find(o=>o.d===day)||{x:[]}).x.reduce((m,x)=>Math.max(m,x._o||0),0);
    r=await saveEdit(nk,{t:t||'',z,dz:dz||'',q:q||'',d:day,o:last+10})}
   else{if(t!=null&&t!==v.t)j.t=t;if(z!=null&&z!==v.z)j.z=z;if(dz!=null&&dz!==v.dz)j.dz=dz;if(q!=null)j.q=q;if(dd!=null&&+dd!==v.d){j.d=+dd;delete j.o}
