@@ -447,7 +447,7 @@ const D=[
   it('09:00','桃園機場 第二航廈 抵達','Arrivée à TPE, terminal 2','桃園國際機場 第二航廈','從巴黎轉機一次過來，Shanety 去接機','De Paris, une escale. Shanety vient te chercher','ok'),
   go('car','回龍潭 約 30 分','Vers Longtan, env. 30 min'),
   it(L('白天','Journée'),'休息、倒時差','Repos, décalage horaire','','',''),
-  it(L('晚上','Soir'),'和爸媽吃晚餐','Dîner avec mes parents','','','')]},
+  it('17:30','和爸媽吃小山丘火鍋','Fondue Xiaoshanqiu avec mes parents','https://maps.app.goo.gl/6vzPH1VWZNZCfq2v6?g_st=ic','龍潭 華南路一段，自然系火鍋','Longtan, rue Huanan, fondue','')]},
  {d:14,c:'lt',z:'分頭的一天',f:'Chacun sa journée',tags:[L('分頭','Séparés')],x:[
   work(),
   it(L('晚上','Soir'),'龍潭火鍋','Fondue à Longtan','','還沒選哪家','Restaurant à choisir','idea')]},
@@ -455,10 +455,10 @@ const D=[
   it('10:45','北美館','Musée des beaux-arts','臺北市立美術館','坂本龍一《觀音．聽時》11:00 場，提早報到','Expo Ryuichi Sakamoto, créneau de 11:00','todo'),
   go('metro','捷運 圓山到雙連 約 15 分','Métro Yuanshan → Shuanglian, env. 15 min'),
   it('13:00','厚 咖啡 HOLD','Café HOLD','厚 咖啡 HOLD cafe 中山北路二段59巷8號','午餐吃蛋餅，只收現金','Déjeuner, espèces uniquement',''),
-  go('metro','捷運到東區 約 20 分','Métro vers Dongqu, env. 20 min'),
-  it('15:00','做指甲','Manucure','','在東區','À Dongqu',''),
+  go('metro','捷運到忠孝敦化 約 20 分','Métro vers Zhongxiao Dunhua, env. 20 min'),
+  it('15:00','做指甲','Manucure','','忠孝敦化站附近','Près de la station Zhongxiao Dunhua',''),
   go('metro','捷運到南港 約 20 分','Métro vers Nangang, env. 20 min'),
-  it('17:00','台北漢來 入住','Hôtel Hanlai Taipei','台北漢來大飯店 經貿一路168號','生日住一晚','Nuit d’anniversaire','todo'),
+  it('17:00','台北漢來 入住','Hôtel Hanlai Taipei','台北漢來大飯店 經貿一路168號','生日住一晚，隔天早餐 06:30 到 10:00','Nuit d’anniversaire, petit-déjeuner le lendemain de 6:30 à 10:00','ok'),
   go('car','計程車到 101 約 20 分','Taxi jusqu’au 101, env. 20 min'),
   it('19:00','隨意鳥地方','Dîner au 101','隨意鳥地方 台北101 85樓','101 的 85 樓，Mael 訂好了','85e étage du 101, réservé par Mael','ok'),
   go('walk','步行 約 5 分','À pied, env. 5 min'),
@@ -674,7 +674,8 @@ function suggestNote(a,n){
  if(a?.dz&&!/\$|元|NTD/.test(a.dz))return a.dz.slice(0,120);
  return details({z:n,cat:newCat})[0];
 }
-const pickItems=d=>allAlt().filter(a=>a.day===d).map(a=>it(L('有空','Libre'),esc(a.z),esc(a.f),esc(a.q),esc(a.dz)||'從備選排進來',esc(a.df)||'Depuis les options','idea'));
+const linkBase=q=>String(q||'').split('?')[0];
+const pickItems=d=>{const have=new Set(((D.find(o=>o.d===d)||{}).x||[]).map(x=>linkBase(x.q)).filter(Boolean));return allAlt().filter(a=>a.day===d&&!(a.q&&have.has(linkBase(a.q)))).map(a=>it(L('有空','Libre'),esc(a.z),esc(a.f),esc(a.q),esc(a.dz)||'從備選排進來',esc(a.df)||'Depuis les options','idea'));};
 const DAYS=D.map(o=>o.d);
 let curF='all',newCat='eat';
 const altCard=(a,i)=>{const c=AC[a.cat];return `<article class="alt${a.mine?' new':''}${a.day?' on':''}" data-k="${a.cat}" data-id="${a.id}" style="--i:${i};--c1:${c[0]};--c2:${c[1]}"${(curF!=='all'&&curF!==a.cat)||(region&&areaOf(a)!==region)?' hidden':''}>${c[2].replace('<svg','<svg class="bg"')}${a.day?`<span class="dy">1/${a.day}</span>`:''}<span class="k">${c[3]}</span><b>${a.mine?esc(a.z):L(a.z,a.f)}</b>${a.dz?`<p>${a.mine?L(esc(a.dz),esc(a.df)):L(a.dz,a.df)}</p>`:'<p></p>'}<div class="ab">${a.q?`<a class="btn" href="${esc(/^https:/.test(a.q)?a.q:G(a.q))}" target="_blank" rel="noopener">${I.map}${L('地圖','Carte')}</a>`:''}<button class="btn" data-pick="${a.id}">${I.cal}${a.day?L('改日期','Changer'):L('排到哪天','Planifier')}</button></div></article>`};
