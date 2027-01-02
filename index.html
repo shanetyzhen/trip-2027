@@ -251,6 +251,7 @@ svg{display:block}
 .alt .ab{display:flex;gap:6px;margin-top:auto;flex-wrap:wrap}
 .alt .ab .btn{margin-top:0}
 .alt.new{outline:1px solid rgba(242,223,168,.5)}
+.alt.on{filter:saturate(.7) brightness(.85)}
 .sheet{position:fixed;inset:0;z-index:55;background:rgba(7,12,23,.7);display:flex;align-items:flex-end;justify-content:center;animation:vin .25s both}
 .sheet[hidden]{display:none}
 .sheet>div{width:100%;max-width:430px;border-radius:26px 26px 0 0;background:#141f36;border-top:1px solid rgba(216,181,109,.35);padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
@@ -409,6 +410,7 @@ const I={
  cup:sv('<path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 11h2a2 2 0 0 1 0 4h-2M8 3c0 2 2 2 2 4M12 3c0 2 2 2 2 4"/>'),
  bowl:sv('<path d="M3 12h18a9 7 0 0 1-18 0zM8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4"/>'),
  spa:sv('<path d="M4 15c0 3 4 5 8 5s8-2 8-5H4zM8 12c0-2 1.5-2 1.5-4S8 6 8 4M12 12c0-2 1.5-2 1.5-4S12 6 12 4M16 12c0-2 1.5-2 1.5-4S16 6 16 4"/>'),
+ act:sv('<path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 8v2M14 12v0M14 14v2"/>'),
  home:sv('<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/>'),
  rcpt:sv('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'),
  gym:sv('<path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"/>',1.6),
@@ -611,7 +613,7 @@ $('#v-tips').addEventListener('click',e=>{if(e.target.closest('[data-gym]'))open
 setInterval(gTick,30000);gTick();
 
 /* alternatives */
-const AC={eat:['#b3623f','#4c2236',I.bowl,L('吃','Manger')],play:['#33896f','#143846',I.paw,L('玩','Visiter')],cafe:['#9a7a3c','#3a2a1c',I.cup,L('咖啡','Café')],spa:['#3753a6','#17204b',I.spa,L('泡湯','Bains')]};
+const AC={eat:['#b3623f','#4c2236',I.bowl,L('吃','Manger')],play:['#33896f','#143846',I.paw,L('玩','Visiter')],cafe:['#9a7a3c','#3a2a1c',I.cup,L('咖啡','Café')],spa:['#3753a6','#17204b',I.act,L('活動','Activités')]};
 const ALT=[
  ['eat','四季花月火鍋','Fondue Shiki Kagetsu','松山 復興北路，17:30 到凌晨 1 點','Songshan, 17:30 à 1:00','四季花月 火鍋 復興北路'],
  ['eat','六必居 總店','Liubiju','板橋，晚餐要訂位','Banqiao, sur réservation','六必居 總店 板橋 中山路一段158號'],
@@ -657,7 +659,7 @@ function details(a){
  if(/小山丘.*龍潭/.test(a.z)||a.q?.includes('/6vzPH1VWZNZCfq2v6'))return ['龍潭 華南路一段，自然系火鍋','Longtan, rue Huanan (section 1), fondue'];
  const type=[[/火鍋|鍋物/,'火鍋','fondue'],[/燒肉/,'燒肉','grillades'],[/拉麵/,'拉麵','ramen'],[/甜點/,'甜點','desserts'],[/咖啡|café/i,'咖啡','café'],[/溫泉/,'溫泉','sources chaudes'],[/披薩/,'披薩','pizza'],[/牛肉麵/,'牛肉麵','nouilles au bœuf']].find(t=>t[0].test(a.z));
  if(type)place.push(type.slice(1));
- if(!type)place.push(({eat:['用餐地點','Restaurant'],play:['休閒活動','Sortie'],cafe:['咖啡店','Café'],spa:['泡湯','Bains']})[a.cat]||['地點待確認','Lieu à préciser']);
+ if(!type)place.push(({eat:['用餐地點','Restaurant'],play:['休閒活動','Sortie'],cafe:['咖啡店','Café'],spa:['活動','Activité']})[a.cat]||['地點待確認','Lieu à préciser']);
  return [0,1].map(i=>place.map(p=>p[i]).join(i?', ':'，'));
 }
 function describe(r){
@@ -675,8 +677,8 @@ function suggestNote(a,n){
 const pickItems=d=>allAlt().filter(a=>a.day===d).map(a=>it(L('有空','Libre'),esc(a.z),esc(a.f),esc(a.q),esc(a.dz)||'從備選排進來',esc(a.df)||'Depuis les options','idea'));
 const DAYS=D.map(o=>o.d);
 let curF='all',newCat='eat';
-const altCard=(a,i)=>{const c=AC[a.cat];return `<article class="alt${a.mine?' new':''}" data-k="${a.cat}" data-id="${a.id}" style="--i:${i};--c1:${c[0]};--c2:${c[1]}"${(curF!=='all'&&curF!==a.cat)||(region&&areaOf(a)!==region)?' hidden':''}>${c[2].replace('<svg','<svg class="bg"')}${a.day?`<span class="dy">1/${a.day}</span>`:''}<span class="k">${c[3]}</span><b>${a.mine?esc(a.z):L(a.z,a.f)}</b>${a.dz?`<p>${a.mine?L(esc(a.dz),esc(a.df)):L(a.dz,a.df)}</p>`:'<p></p>'}<div class="ab">${a.q?`<a class="btn" href="${esc(/^https:/.test(a.q)?a.q:G(a.q))}" target="_blank" rel="noopener">${I.map}${L('地圖','Carte')}</a>`:''}<button class="btn" data-pick="${a.id}">${I.cal}${a.day?L('改日期','Changer'):L('排到哪天','Planifier')}</button></div></article>`};
-const altHTML=()=>{const A=allAlt();const keys=Object.keys(areas);if(!keys.includes(region))region="";return `<div class="flt" role="group"><button data-f="all" aria-pressed="${curF==='all'}">${L('全部','Tout')}</button>${Object.entries(AC).filter(([key])=>A.some(a=>a.cat===key)).map(([key,a])=>`<button data-f="${key}" aria-pressed="${curF===key}">${a[3]}</button>`).join('')}</div><div class="flt" role="group" aria-label="地區 / Zone" style="flex-wrap:wrap"><button data-area="" aria-pressed="${!region}">${L('全部地區','Toutes les zones')}</button>${keys.map(k=>`<button data-area="${k}" aria-pressed="${region===k}">${L(k,areas[k])}</button>`).join('')}</div>${A.some(a=>(!region||areaOf(a)===region)&&(curF==='all'||a.cat===curF))?'':L('這個地區沒有符合的備選','Aucun résultat dans cette zone')}<div class="altg">${A.map(altCard).join('')}</div>`};
+const altCard=(a,i)=>{const c=AC[a.cat];return `<article class="alt${a.mine?' new':''}${a.day?' on':''}" data-k="${a.cat}" data-id="${a.id}" style="--i:${i};--c1:${c[0]};--c2:${c[1]}"${(curF!=='all'&&curF!==a.cat)||(region&&areaOf(a)!==region)?' hidden':''}>${c[2].replace('<svg','<svg class="bg"')}${a.day?`<span class="dy">1/${a.day}</span>`:''}<span class="k">${c[3]}</span><b>${a.mine?esc(a.z):L(a.z,a.f)}</b>${a.dz?`<p>${a.mine?L(esc(a.dz),esc(a.df)):L(a.dz,a.df)}</p>`:'<p></p>'}<div class="ab">${a.q?`<a class="btn" href="${esc(/^https:/.test(a.q)?a.q:G(a.q))}" target="_blank" rel="noopener">${I.map}${L('地圖','Carte')}</a>`:''}<button class="btn" data-pick="${a.id}">${I.cal}${a.day?L('改日期','Changer'):L('排到哪天','Planifier')}</button></div></article>`};
+const altHTML=()=>{const A=allAlt().sort((x,y)=>(x.day?1:0)-(y.day?1:0));const keys=Object.keys(areas);if(!keys.includes(region))region="";return `<div class="flt" role="group"><button data-f="all" aria-pressed="${curF==='all'}">${L('全部','Tout')}</button>${Object.entries(AC).filter(([key])=>A.some(a=>a.cat===key)).map(([key,a])=>`<button data-f="${key}" aria-pressed="${curF===key}">${a[3]}</button>`).join('')}</div><div class="flt" role="group" aria-label="地區 / Zone" style="flex-wrap:wrap"><button data-area="" aria-pressed="${!region}">${L('全部地區','Toutes les zones')}</button>${keys.map(k=>`<button data-area="${k}" aria-pressed="${region===k}">${L(k,areas[k])}</button>`).join('')}</div>${A.some(a=>(!region||areaOf(a)===region)&&(curF==='all'||a.cat===curF))?'':L('這個地區沒有符合的備選','Aucun résultat dans cette zone')}<div class="altg">${A.map(altCard).join('')}</div>`};
 const catBtns=()=>Object.entries(AC).map(([key,a])=>`<button type="button" data-c="${key}" aria-pressed="${newCat===key}">${a[3]}</button>`).join('');
 $('#v-alt').innerHTML=`<div class="vt"><h2>${L('備選','En option')}</h2><p>${L('有空檔再挑','Si on a du temps')}</p></div>
 <form class="addc" id="addf" autocomplete="off"><h4>${L('加一個地方','Ajouter un lieu')}</h4><p class="s">${L('貼上 Google 地圖連結，自動帶入店名和備註，兩欄都可以修改。','Colle un lien Google Maps. Tu peux modifier le nom et la note proposés.')}</p>
