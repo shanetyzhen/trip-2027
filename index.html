@@ -458,11 +458,15 @@ const D=[
   it('10:45','北美館','Musée des beaux-arts','臺北市立美術館','坂本龍一《觀音．聽時》11:00 場，提早報到','Expo Ryuichi Sakamoto, créneau de 11:00','todo'),
   go('metro','捷運 圓山到雙連 約 15 分','Métro Yuanshan → Shuanglian, env. 15 min'),
   it('13:00','厚 咖啡 HOLD','Café HOLD','厚 咖啡 HOLD cafe 中山北路二段59巷8號','午餐吃蛋餅，只收現金','Déjeuner, espèces uniquement',''),
-  go('metro','捷運到忠孝敦化 約 20 分','Métro vers Zhongxiao Dunhua, env. 20 min'),
-  it('15:00','做指甲','Manucure','','忠孝敦化站附近','Près de la station Zhongxiao Dunhua',''),
-  go('metro','捷運到南港 約 20 分','Métro vers Nangang, env. 20 min'),
-  it('17:00','台北漢來 入住','Hôtel Hanlai Taipei','台北漢來大飯店 經貿一路168號','生日住一晚，隔天早餐 06:30 到 10:00','Nuit d’anniversaire, petit-déjeuner le lendemain de 6:30 à 10:00','ok'),
-  go('car','計程車到 101 約 20 分','Taxi jusqu’au 101, env. 20 min'),
+  sp([go('metro','捷運到忠孝敦化 約 20 分','Métro vers Zhongxiao Dunhua, env. 20 min'),
+    it('15:00','做指甲','Manucure','','忠孝敦化站附近，做到 17:00','Près de la station Zhongxiao Dunhua, jusqu’à 17:00',''),
+    go('car','計程車到惠安公園 約 15 到 20 分','Taxi vers le parc Hui’an, env. 15 à 20 min')],
+   [go('metro','捷運到南港 約 30 分','Métro vers Nangang, env. 30 min'),
+    it('15:00','台北漢來 入住','Hôtel Hanlai Taipei','台北漢來大飯店 經貿一路168號','生日住一晚，隔天早餐 06:30 到 10:00','Nuit d’anniversaire, petit-déjeuner le lendemain de 6:30 à 10:00','ok'),
+    it('16:30','出發去惠安公園','Départ vers le parc Hui’an','','從飯店過去約 40 分','Env. 40 min depuis l’hôtel','')],
+   '15:00 到 17:00 分頭，Mael 先去飯店入住','Séparés de 15:00 à 17:00 : Mael va d’abord à l’hôtel'),
+  it('17:20','惠安公園','Parc Hui’an','惠安公園 台北 信義區','看 101 夕陽，17:26 日落，天氣好再去','Coucher de soleil sur le 101 à 17:26, si le temps le permet','idea'),
+  go('car','計程車到 101 約 10 分','Taxi jusqu’au 101, env. 10 min'),
   it('19:00','隨意鳥地方','Dîner au 101','隨意鳥地方 台北101 85樓','101 的 85 樓，Mael 訂好了','85e étage du 101, réservé par Mael','ok'),
   go('walk','步行 約 5 分','À pied, env. 5 min'),
   it(L('飯後','Après'),'菲林拍貼 ATT 4 FUN','Photomaton argentique ATT 4 FUN','ATT 4 FUN 台北 信義區 松壽路12號','2 樓空橋，24 小時，吃完飯散步過去拍','2e étage, ouvert 24 h/24, après le dîner',''),
@@ -519,7 +523,7 @@ const D=[
   go('metro','捷運到華山 約 20 分','Métro vers Huashan, env. 20 min'),
   it('15:30','進擊的巨人 快閃店','Pop-up L’Attaque des Titans','華山1914文化創意產業園區 西二館','暫定，逛到 18:00','Provisoire, jusqu’à 18:00','idea'),
   go('metro','忠孝新生搭捷運到府中 約 40 分','Métro Zhongxiao Xinsheng → Fuzhong, env. 40 min'),
-  it('19:00','和高中同學唱歌','Karaoké avec des amis du lycée','凱悅KTV 板橋店 府中路126號','暫定，板橋凱悅，府中站附近，包廂還沒訂','Provisoire, KTV Kaiyue à Banqiao, près de Fuzhong, salle pas encore réservée','idea')]},
+  it('19:00','和高中同學唱歌','Karaoké avec des amis du lycée','凱悅KTV 板橋店 府中路126號','暫定 19:00 到 22:00，板橋凱悅，府中站附近，包廂還沒訂','Provisoire, 19:00 à 22:00, KTV Kaiyue à Banqiao, près de Fuzhong, salle pas encore réservée','idea')]},
  {d:25,c:'lt',z:'Mael 回法國',f:'Retour en France',tags:[L('晚上起飛','Vol le soir')],ic:'jet',x:[
   it(L('白天','Journée'),'最後一天','Dernière journée','','還沒排','À définir','idea'),
   it('15:40','到桃園機場 第二航廈','À l’aéroport, terminal 2','桃園國際機場 第二航廈','建議起飛前 3 小時到','Conseillé : 3 h avant le vol',''),
@@ -533,7 +537,7 @@ const row=(x,c,i)=>{
  if(x.tr)return `<li class="it ${c}" style="--i:${i}"><time>${x.t1}</time><div><div class="tk"><span class="no">${L(x.no,x.nf)}</span><span>${P(x.a,x.af,x.qa)} ${x.t1} → ${x.t2} ${P(x.b,x.bf,x.qb)}</span>${st}</div>${x.dz?`<div class="ds" style="margin-top:4px">${L(x.dz,x.df)}</div>`:''}</div></li>`;
  return `<li class="it ${c}" style="--i:${i}"><time>${x.t}</time><div><div class="nm">${P(x.z,x.f,x.q)}${st}</div>${x.dz?`<div class="ds">${L(x.dz,x.df)}</div>`:''}</div></li>`;
 };
-const tl=A=>A.map((x,i)=>x.sp?`<li class="split" style="--i:${i}">${[['s','Shanety'],['m','Mael']].map(([c,n],j)=>`<div class="lane ${c}"><span class="who ${c}">${n}</span><ul class="tl">${row(x.sp[j],c,i)}</ul></div>`).join('')}<p class="sn">${L(x.nz,x.nf)}</p></li>`:row(x,'b',i)).join('');
+const tl=A=>A.map((x,i)=>x.sp?`<li class="split" style="--i:${i}">${[['s','Shanety'],['m','Mael']].map(([c,n],j)=>`<div class="lane ${c}"><span class="who ${c}">${n}</span><ul class="tl">${[].concat(x.sp[j]).map(y=>row(y,c,i)).join('')}</ul></div>`).join('')}<p class="sn">${L(x.nz,x.nf)}</p></li>`:row(x,'b',i)).join('');
 const qs=A=>A.flatMap(x=>x.q?[x.q]:x.tr?[x.qa,x.qb]:[]).filter((q,i,a)=>q&&!/^https:/.test(q)&&q!==a[i-1]);
 const dir=A=>{const q=qs(A);if(q.length<2)return '';const w=q.slice(1,-1).join('|');return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(q[0])+'&destination='+encodeURIComponent(q.at(-1))+(w?'&waypoints='+encodeURIComponent(w):'');};
 const wd=d=>new Date(2027,0,d).getDay();
@@ -632,8 +636,7 @@ const ALT=[
  ['cafe','CoffeeX 無咖啡因咖啡','Café déca CoffeeX','龍潭 聖亭路，11:30 開','Longtan, dès 11:30','https://maps.app.goo.gl/tHoKyoYyPs2Ht5F56?g_st=ic'],
  ['eat','好樂迪 唱歌晚餐','Karaoké Holiday + dîner','週日到週四 17:30 到 20:00 進場，$980 四菜一鍋飯一壺飲料，送唱 2 小時，另加一成服務費','Dim. à jeu., entrée 17:30 à 20:00 : 980 NT$, 4 plats, riz et boisson, 2 h de karaoké offertes, +10 %','好樂迪 通化店 基隆路二段111號'],
  ['play','看電影','Cinéma','有空檔再看，時間還沒定','Si on a un créneau','',],
- ['spa','魚飛溫泉會館','Sources Yufei','龍潭','Longtan','魚飛溫泉會館 龍潭'],
- ['spa','惠安公園','Parc Hui’an','信義區，看 101 夕陽，天氣好再去','Xinyi, coucher de soleil sur le 101','惠安公園 台北 信義區']
+ ['spa','魚飛溫泉會館','Sources Yufei','龍潭','Longtan','魚飛溫泉會館 龍潭']
 ];
 /* shared picks: a Google Sheet behind an Apps Script web app. Anyone can read, writing needs the password */
 const API='https://script.google.com/macros/s/AKfycbyCejeyU1BwlT0b5F7Ak_m7A4vdTTGTNlZDiC1r6ieaIG4lRhSTqpbeDlVNjDCI36WK/exec';
@@ -645,7 +648,7 @@ let PICKS=LSG('tripPicks',[]);
 const pw=()=>LSG('tripPw','');
 const BASE=ALT.map((a,i)=>({id:'a'+i,cat:a[0],z:a[1],f:a[2],dz:a[3],df:a[4],q:a[5]}));
 const ov2=id=>PICKS.find(r=>r.id===id)||{};
-const fixedDay=q=>{const k=String(q||'').split('?')[0];if(!k)return 0;const o=D.find(o=>o.x.some(x=>x.q&&String(x.q).split('?')[0]===k));return o?o.d:0};
+const fixedDay=q=>{const k=String(q||'').split('?')[0];if(!k)return 0;const o=D.find(o=>o.x.flatMap(x=>x.sp?[].concat(...x.sp):[x]).some(x=>x.q&&String(x.q).split('?')[0]===k));return o?o.d:0};
 const allAlt=()=>BASE.map(b=>{const o=ov2(b.id);return {...b,day:+o.day||fixedDay(b.q),del:o.del==='1'}})
  .concat(PICKS.filter(r=>/^u/.test(r.id)).map(describe))
  .filter(a=>!a.del);
@@ -683,7 +686,7 @@ function suggestNote(a,n){
  return details({z:n,cat:newCat})[0];
 }
 const linkBase=q=>String(q||'').split('?')[0];
-const pickItems=d=>{const have=new Set(((D.find(o=>o.d===d)||{}).x||[]).map(x=>linkBase(x.q)).filter(Boolean));return allAlt().filter(a=>a.day===d&&!(a.q&&have.has(linkBase(a.q)))).map(a=>it(L('有空','Libre'),esc(a.z),esc(a.f),esc(a.q),esc(a.dz)||'從備選排進來',esc(a.df)||'Depuis les options','idea'));};
+const pickItems=d=>{const have=new Set(((D.find(o=>o.d===d)||{}).x||[]).flatMap(x=>x.sp?[].concat(...x.sp):[x]).map(x=>linkBase(x.q)).filter(Boolean));return allAlt().filter(a=>a.day===d&&!(a.q&&have.has(linkBase(a.q)))).map(a=>it(L('有空','Libre'),esc(a.z),esc(a.f),esc(a.q),esc(a.dz)||'從備選排進來',esc(a.df)||'Depuis les options','idea'));};
 const DAYS=D.map(o=>o.d);
 let curF='all',newCat='eat';
 const altCard=(a,i)=>{const c=AC[a.cat];return `<article class="alt${a.mine?' new':''}${a.day?' on':''}" data-k="${a.cat}" data-id="${a.id}" style="--i:${i};--c1:${c[0]};--c2:${c[1]}"${(curF!=='all'&&curF!==a.cat)||(region&&areaOf(a)!==region)?' hidden':''}>${c[2].replace('<svg','<svg class="bg"')}${a.day?`<span class="dy">1/${a.day}</span>`:''}<span class="k">${c[3]}</span><b>${a.mine?esc(a.z):L(a.z,a.f)}</b>${a.dz?`<p>${a.mine?L(esc(a.dz),esc(a.df)):L(a.dz,a.df)}</p>`:'<p></p>'}<div class="ab">${a.q?`<a class="btn" href="${esc(/^https:/.test(a.q)?a.q:G(a.q))}" target="_blank" rel="noopener">${I.map}${L('地圖','Carte')}</a>`:''}<button class="btn" data-pick="${a.id}">${I.cal}${a.day?L('改日期','Changer'):L('排到哪天','Planifier')}</button></div></article>`};
@@ -803,7 +806,7 @@ else $('#cd').innerHTML=L('回憶','Souvenirs');
 const sync=()=>{const b=document.body;document.querySelectorAll('button[data-l]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===b.dataset.l));document.querySelectorAll('button[data-v]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===b.dataset.v));document.documentElement.lang=b.dataset.l==='fr'?'fr':'zh-Hant'};
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.l)document.body.dataset.l=t.dataset.l;if(t.dataset.v)document.body.dataset.v=t.dataset.v;sync()});
 /* today view */
-const flat=A=>A.flatMap(x=>x.sp?x.sp:[x]);
+const flat=A=>A.flatMap(x=>x.sp?[].concat(...x.sp):[x]);
 const BK=D.flatMap((o,i)=>flat(o.x).filter(x=>x.st==='ok'||x.st==='todo').map(x=>({o,i,x})));
 const bkRow=({o,i,x})=>`<button class="bk" data-go="${i}"><span class="dt">1/${o.d}</span><b>${x.tr?L(x.no+' '+x.a+' → '+x.b,x.nf+' '+x.af+' → '+x.bf):L(x.z,x.f)}</b><span class="st ${x.st}">${ST[x.st]}</span></button>`;
 const todo=BK.filter(b=>b.x.st==='todo'),done=BK.filter(b=>b.x.st==='ok');
