@@ -476,12 +476,13 @@ const D=[
   go('metro','捷運 圓山到雙連 約 15 分','Métro Yuanshan → Shuanglian, env. 15 min'),
   it('13:00','厚 咖啡 HOLD','Café HOLD','厚 咖啡 HOLD cafe 中山北路二段59巷8號','午餐吃蛋餅，只收現金','Déjeuner, espèces uniquement',''),
   sp([go('metro','捷運到忠孝敦化 約 20 分','Métro vers Zhongxiao Dunhua, env. 20 min'),
-    it('15:00','做指甲','Manucure','','忠孝敦化站 7 號出口附近，做到 17:00','Près de la station Zhongxiao Dunhua, jusqu’à 17:00',''),
-    go('car','計程車到惠安公園 約 15 到 20 分','Taxi vers le parc Hui’an, env. 15 à 20 min')],
+    it('15:00','做指甲','Manucure','台北市大安區敦化南路一段165號','忠孝敦化站 7 號出口走路約 3 分鐘，做到 17:00','Station Zhongxiao Dunhua, sortie 7, 3 min à pied, jusqu’à 17:00','')],
    [go('metro','捷運到南港 約 30 分','Métro vers Nangang, env. 30 min'),
     it('15:00','台北漢來 入住','Hôtel Hanlai Taipei','台北漢來大飯店 經貿一路168號','生日住一晚，隔天早餐 06:30 到 10:00','Nuit d’anniversaire, petit-déjeuner le lendemain de 6:30 à 10:00','ok'),
-    it('16:30','出發去惠安公園','Départ vers le parc Hui’an','','從飯店過去約 40 分','Env. 40 min depuis l’hôtel','')],
-   '15:00 到 17:00 分頭，Mael 先去飯店入住','Séparés de 15:00 à 17:00 : Mael va d’abord à l’hôtel'),
+    it('16:15','從飯店出發','Départ de l’hôtel','','捷運南港展覽館到忠孝敦化，約 28 分','Métro Nangang Exhibition Center → Zhongxiao Dunhua, env. 28 min',''),
+    it('16:45','指甲店樓下會合','Rendez-vous en bas du salon','台北市大安區敦化南路一段165號','忠孝敦化站 7 號出口走路約 3 分鐘','Station Zhongxiao Dunhua, sortie 7, 3 min à pied','')],
+   '15:00 到 17:00 分頭，Mael 入住後來指甲店樓下會合','Séparés de 15:00 à 17:00 : Mael passe à l’hôtel, puis nous rejoint en bas du salon'),
+  go('car','17:00 一起叫車到惠安公園 約 15 到 20 分','17:00 taxi ensemble vers le parc Hui’an, env. 15 à 20 min'),
   it('17:20','惠安公園','Parc Hui’an','惠安公園 台北 信義區','看 101 夕陽，17:26 日落，天氣好再去','Coucher de soleil sur le 101 à 17:26, si le temps le permet','idea'),
   go('car','計程車到 101 約 10 分','Taxi jusqu’au 101, env. 10 min'),
   it('19:00','隨意鳥地方','Dîner au 101','隨意鳥地方 台北101 85樓','101 的 85 樓，Mael 訂好了','85e étage du 101, réservé par Mael','ok'),
@@ -490,6 +491,7 @@ const D=[
   go('car','計程車回南港漢來 約 20 分','Taxi vers l’hôtel à Nangang, env. 20 min')]},
  {d:16,c:'tn',z:'南下台南',f:'Direction Tainan',tags:[L('高鐵','TGV')],x:[
   it('11:00','台北漢來 退房','Départ de l’hôtel Hanlai','台北漢來大飯店 經貿一路168號','最晚 11:00 退房，早餐吃到 10:00','Départ avant 11:00, petit-déjeuner jusqu’à 10:00',''),
+  go('car','到高鐵南港站：計程車約 7 分，行李多就叫車。也可搭藍21、藍39 約 14 分，捷運南港展覽館坐一站約 17 分，走路 24 分','Vers la gare THSR de Nangang : taxi env. 7 min avec les bagages. Sinon bus Bleu 21 ou Bleu 39 env. 14 min, métro une station env. 17 min, à pied 24 min'),
   tr('高鐵 0825','THSR 0825','12:00','南港','Nangang','高鐵南港站','14:11','台南','Tainan','高鐵台南站','ok'),
   go('train','台南高鐵站到台南火車站 約 25 分','Gare THSR → gare de Tainan, env. 25 min'),
   it('15:00','休日行旅 入住','Vacay Stay Hotel','休日行旅 Vacay Stay Hotel 台南','住兩晚','2 nuits','ok'),
@@ -507,13 +509,13 @@ const D=[
   go('car','家人到新竹高鐵站接','La famille vient nous chercher')]},
  {d:19,c:'lt',z:'上班日',f:'Jour de travail',tags:[L('分頭','Séparés')],x:[
   work(),
-  it('19:40','鼎泰豐 板橋大遠百','Din Tai Fung, Banqiao','鼎泰豐 板橋大遠百 新站路28號','下班後一起吃，平日開到 20:30。Mael 先去抽號碼牌','Après le travail, ouvert jusqu’à 20:30 en semaine. Mael y va avant pour prendre un ticket','idea')]},
+  it(L('下班後','Après le travail'),'鼎泰豐 板橋大遠百','Din Tai Fung, Banqiao','鼎泰豐 板橋大遠百 新站路28號','公司搭捷運過去約 37 分，18:40 到 19:40 之間到，20:30 關。Mael 先去抽號碼牌','Env. 37 min de métro depuis mon bureau, j’arrive entre 18:40 et 19:40, fermeture 20:30. Mael y va avant pour prendre un ticket','idea')]},
  {d:20,c:'lt',z:'上班日',f:'Jour de travail',tags:[L('分頭','Séparés')],x:[work(),it(L('晚上','Soir'),'晚餐待定','Dîner à définir','','','','idea')]},
  {d:21,c:'lt',z:'上班日',f:'Jour de travail',tags:[L('分頭','Séparés')],x:[work(),it(L('晚上','Soir'),'四季花月火鍋','Fondue Shiki Kagetsu','四季花月 火鍋 復興北路','下班後一起吃，松山 復興北路，17:30 到凌晨 1 點','Après le travail, Songshan, 17:30 à 1:00','idea')]},
  {d:22,c:'hl',z:'去花蓮',f:'Direction Hualien',tags:[L('看海','Vue mer')],x:[
   it('10:00','準備好出門搭車','Prêts à partir','','','',''),
   go('bus','709 公車轉捷運到板橋','Bus 709 puis métro jusqu’à Banqiao'),
-  tr('普悠瑪 224','Puyuma 224','11:45','板橋','Banqiao','板橋車站','14:32','新城','Xincheng','新城車站','ok','3 車 45、47 號，上車前先取票','Voiture 3, places 45 et 47'),
+  tr('普悠瑪 224','Puyuma 224','11:45','板橋','Banqiao','板橋車站','14:32','新城','Xincheng','新城車站','ok','3 車 45、47 號，上車前先取票，在板橋車站買東西帶上火車吃','Voiture 3, places 45 et 47. On achète à manger à la gare de Banqiao pour le train'),
   it('14:50','飯店接駁車','Navette de l’hôtel','新城車站','免費，1/21 晚上 8 點前打 03 861 2000 預約','Gratuit, à réserver par téléphone avant le 21/01 à 20:00','todo'),
   it('15:00','煙波 沁海 入住','Lakeshore Qinhai','煙波大飯店花蓮太魯閣 沁海','行政豪華海景套房，8 到 12 樓，有陽台。用 Mael 的名字訂的','Suite vue mer avec balcon, étages 8 à 12, au nom de Mael','ok'),
   it(L('晚上','Soir'),'海・燒肉','Yakiniku Umi','海・燒肉 新城鄉','只能訂位','Sur réservation uniquement','todo'),
@@ -536,13 +538,13 @@ const D=[
   tr('普悠瑪 235','Puyuma 235','19:58','礁溪','Jiaoxi','礁溪車站','21:29','板橋','Banqiao','板橋車站','ok','4 車 1、3 號，上車前先取票','Voiture 4, places 1 et 3')]},
  {d:24,c:'tp',z:'台北散步',f:'Balade à Taipei',tags:[L('拍貼','Photomaton')],x:[
   it('10:20','準備好出門搭車','Prêts à partir','','709 轉捷運','Bus 709 puis métro',''),
-  it('11:40','竣師父牛肉麵','Nouilles au bœuf Jun Shifu','竣師父牛肉麵 大安路一段52巷24號','12:00 開，到了先排隊，13:00 前吃完，不能訂位','Ouvre à 12:00 : on fait la queue en arrivant, fini vers 13:00, sans réservation','idea'),
+  it('11:40','竣師父牛肉麵','Nouilles au bœuf Jun Shifu','竣師父牛肉麵 大安路一段52巷24號','12:00 開，到了先排隊，13:00 前吃完，不能訂位','Ouvre à 12:00 : on fait la queue en arrivant, fini vers 13:00, sans réservation',''),
   go('metro','捷運到拍貼店 約 20 分','Métro vers le photomaton, env. 20 min'),
-  it('13:30','More and more 復古拍貼','Photomaton rétro More and more','More and more 復古拍貼機 承德路二段83-1號','大同區 承德路，拍到 15:00，自己挑框貼貼紙','Datong, jusqu’à 15:00, photos rétro à décorer','idea'),
+  it('13:30','More and more 復古拍貼','Photomaton rétro More and more','More and more 復古拍貼機 承德路二段83-1號','大同區 承德路，拍到 15:00，自己挑框貼貼紙','Datong, jusqu’à 15:00, photos rétro à décorer',''),
   go('metro','捷運到華山 約 20 分','Métro vers Huashan, env. 20 min'),
-  it('15:30','進擊的巨人 快閃店','Pop-up L’Attaque des Titans','華山1914文化創意產業園區 西二館','暫定，逛到 18:00','Provisoire, jusqu’à 18:00','idea'),
+  it('15:30','進擊的巨人 快閃店','Pop-up L’Attaque des Titans','華山1914文化創意產業園區 西二館','暫定，逛到 18:00','Provisoire, jusqu’à 18:00',''),
   go('metro','忠孝新生搭捷運到府中 約 40 分','Métro Zhongxiao Xinsheng → Fuzhong, env. 40 min'),
-  it('19:00','和高中同學唱歌','Karaoké avec des amis du lycée','凱悅KTV 板橋店 府中路126號','暫定 19:00 到 22:00，板橋凱悅，府中站附近，包廂還沒訂','Provisoire, 19:00 à 22:00, KTV Kaiyue à Banqiao, près de Fuzhong, salle pas encore réservée','idea')]},
+  it('19:00','和高中同學唱歌','Karaoké avec des amis du lycée','凱悅KTV 板橋店 府中路126號','暫定 19:00 到 22:00，板橋凱悅，府中站附近，包廂還沒訂','Provisoire, 19:00 à 22:00, KTV Kaiyue à Banqiao, près de Fuzhong, salle pas encore réservée','todo')]},
  {d:25,c:'lt',z:'Mael 回法國',f:'Retour en France',tags:[L('晚上起飛','Vol le soir')],ic:'jet',x:[
   it(L('白天','Journée'),'最後一天','Dernière journée','','還沒排','À définir','idea'),
   it('15:40','到桃園機場 第二航廈','À l’aéroport, terminal 2','桃園國際機場 第二航廈','建議起飛前 3 小時到','Conseillé : 3 h avant le vol',''),
@@ -657,7 +659,9 @@ const ALT=[
  ['cafe','CoffeeX 無咖啡因咖啡','Café déca CoffeeX','龍潭 聖亭路，11:30 開','Longtan, dès 11:30','https://maps.app.goo.gl/tHoKyoYyPs2Ht5F56?g_st=ic'],
  ['eat','好樂迪 唱歌晚餐','Karaoké Holiday + dîner','週日到週四 17:30 到 20:00 進場，$980 四菜一鍋飯一壺飲料，送唱 2 小時，另加一成服務費','Dim. à jeu., entrée 17:30 à 20:00 : 980 NT$, 4 plats, riz et boisson, 2 h de karaoké offertes, +10 %','好樂迪 通化店 基隆路二段111號'],
  ['play','看電影','Cinéma','有空檔再看，時間還沒定','Si on a un créneau','',],
- ['spa','魚飛溫泉會館','Sources Yufei','龍潭','Longtan','魚飛溫泉會館 龍潭']
+ ['spa','魚飛溫泉會館','Sources Yufei','龍潭','Longtan','魚飛溫泉會館 龍潭'],
+ ['eat','滿雞軒 麵魚','Ramen au pagre Manjixuan','中山 中山北路二段84巷，鯛魚拉麵，平日 11:30 到 15:00、16:00 到 21:30','Zhongshan, ramen au pagre, en semaine 11:30 à 15:00 et 16:00 à 21:30','https://maps.app.goo.gl/eJFGCak1u4aYLFwo8?g_st=ic'],
+ ['eat','Tart Club 蛋塔俱樂部','Tart Club','中山 承德路二段53巷，蛋塔，每天 13:30 到 20:30，只收現金','Zhongshan, tartelettes, tous les jours 13:30 à 20:30, espèces','https://maps.app.goo.gl/v8HS7BJudrgxcw4D6?g_st=ic']
 ];
 /* shared picks: a Google Sheet behind an Apps Script web app. Anyone can read, writing needs the password */
 const API='https://script.google.com/macros/s/AKfycbyCejeyU1BwlT0b5F7Ak_m7A4vdTTGTNlZDiC1r6ieaIG4lRhSTqpbeDlVNjDCI36WK/exec';
@@ -930,6 +934,7 @@ tab(0);show(start,0);anim();
    if(there===HERE){SS.r('tripUpd');return}
    if(SS.g('tripUpd')===there||!idle())return;
    SS.s('tripUpd',there);SS.s('tripState',JSON.stringify({t:tabNow(),k,l:document.body.dataset.l,v:document.body.dataset.v}));
+   try{await Promise.all([of(location.pathname,{cache:'reload',credentials:'omit'}),of(location.href,{cache:'reload',credentials:'omit'})])}catch(e){}
    location.replace(location.pathname+'?u='+there)}catch(e){}finally{running=false}};
  const back=()=>{if(document.hidden)return;check();if(sh.hidden&&$('#esheet').hidden)pull()};
  document.addEventListener('visibilitychange',back);window.addEventListener('pageshow',e=>{if(e.persisted)back()});window.addEventListener('online',check);
