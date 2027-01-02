@@ -479,8 +479,9 @@ const D=[
     it('15:00','做指甲','Manucure','台北市大安區敦化南路一段165號','忠孝敦化站 7 號出口走路約 3 分鐘，做到 17:00','Station Zhongxiao Dunhua, sortie 7, 3 min à pied, jusqu’à 17:00','')],
    [go('metro','捷運到南港 約 30 分','Métro vers Nangang, env. 30 min'),
     it('15:00','台北漢來 入住','Hôtel Hanlai Taipei','台北漢來大飯店 經貿一路168號','生日住一晚，隔天早餐 06:30 到 10:00','Nuit d’anniversaire, petit-déjeuner le lendemain de 6:30 à 10:00','ok'),
-    it('16:15','從飯店出發','Départ de l’hôtel','','捷運南港展覽館到忠孝敦化，約 28 分','Métro Nangang Exhibition Center → Zhongxiao Dunhua, env. 28 min',''),
-    it('16:45','指甲店樓下會合','Rendez-vous en bas du salon','台北市大安區敦化南路一段165號','忠孝敦化站 7 號出口走路約 3 分鐘','Station Zhongxiao Dunhua, sortie 7, 3 min à pied','')],
+    it('15:45','從飯店出發','Départ de l’hôtel','','捷運南港展覽館到忠孝敦化，約 28 分','Métro Nangang Exhibition Center → Zhongxiao Dunhua, env. 28 min',''),
+    it('16:15','I’m donut ? 買甜甜圈','Donuts chez I’m donut ?','I’m donut ? 台北敦化 敦化南路一段188號','買幾個，Shanety 做完指甲剛好可以吃。可能要排 30 分左右','Quelques donuts pour après ma manucure. Parfois env. 30 min de queue',''),
+    it('16:55','指甲店樓下會合','Rendez-vous en bas du salon','台北市大安區敦化南路一段165號','忠孝敦化站 7 號出口走路約 3 分鐘','Station Zhongxiao Dunhua, sortie 7, 3 min à pied','')],
    '15:00 到 17:00 分頭，Mael 入住後來指甲店樓下會合','Séparés de 15:00 à 17:00 : Mael passe à l’hôtel, puis nous rejoint en bas du salon'),
   go('car','17:00 一起叫車到惠安公園 約 15 到 20 分','17:00 taxi ensemble vers le parc Hui’an, env. 15 à 20 min'),
   it('17:20','惠安公園','Parc Hui’an','惠安公園 台北 信義區','看 101 夕陽，17:26 日落，天氣好再去','Coucher de soleil sur le 101 à 17:26, si le temps le permet','idea'),
@@ -500,6 +501,7 @@ const D=[
   go('train','台鐵 台南站到高雄 約 30 到 50 分','Train Tainan → Kaohsiung, 30 à 50 min'),
   it(L('白天','Journée'),'高雄一日','Journée à Kaohsiung','','行程還沒排','Programme à définir','idea'),
   it(L('找一餐','Un repas'),'丹丹漢堡','Dan Dan Burger','丹丹漢堡 高雄','還沒選哪間，南部才有','Chaîne du sud, adresse à choisir','idea'),
+  it('16:30','鼎泰豐 高雄店','Din Tai Fung, Kaohsiung','鼎泰豐 高雄店 漢神巨蛋 博愛二路777號','漢神巨蛋 B1，捷運巨蛋站附近，每天 11:00 到 21:00，不能訂位，飯點要排很久','B1 du centre Hanshin Arena, près de la station Arena, 11:00 à 21:00, sans réservation, longue attente aux heures des repas','idea'),
   it(L('晚上','Soir'),'回台南','Retour à Tainan','','','','')]},
  {d:18,c:'tn',z:'吃遍台南',f:'Manger à Tainan',tags:[L('退房','Départ')],x:[
   it('11:00','休日行旅 退房','Départ du Vacay Stay','休日行旅 Vacay Stay Hotel 台南','','',''),
@@ -509,8 +511,10 @@ const D=[
   go('car','家人到新竹高鐵站接','La famille vient nous chercher')]},
  {d:19,c:'lt',z:'上班日',f:'Jour de travail',tags:[L('分頭','Séparés')],x:[
   work(),
-  it(L('下班後','Après le travail'),'鼎泰豐 板橋大遠百','Din Tai Fung, Banqiao','鼎泰豐 板橋大遠百 新站路28號','公司搭捷運過去約 37 分，18:40 到 19:40 之間到，20:30 關。Mael 先去抽號碼牌','Env. 37 min de métro depuis mon bureau, j’arrive entre 18:40 et 19:40, fermeture 20:30. Mael y va avant pour prendre un ticket','idea')]},
- {d:20,c:'lt',z:'上班日',f:'Jour de travail',tags:[L('分頭','Séparés')],x:[work(),it(L('晚上','Soir'),'晚餐待定','Dîner à définir','','','','idea')]},
+  it(L('晚上','Soir'),'晚餐待定','Dîner à définir','','','','idea')]},
+ {d:20,c:'lt',z:'上班日',f:'Jour de travail',tags:[L('分頭','Séparés')],x:[work(),
+  it(L('傍晚','Fin d’après-midi'),'Tart Club 蛋塔俱樂部','Tart Club','https://maps.app.goo.gl/v8HS7BJudrgxcw4D6?g_st=ic','Mael 先去買，只收現金，13:30 到 20:30','Mael y va avant, espèces uniquement, 13:30 à 20:30',''),
+  it(L('晚餐','Dîner'),'滿雞軒 麵魚','Ramen au pagre Manjixuan','https://maps.app.goo.gl/eJFGCak1u4aYLFwo8?g_st=ic','公司過去約 38 分，18:40 到 19:40 之間到，開到 21:30。回家搭捷運雙連到永寧約 42 分，再轉 709','Env. 38 min depuis mon bureau, j’arrive entre 18:40 et 19:40, ouvert jusqu’à 21:30. Retour : métro Shuanglian → Yongning env. 42 min, puis bus 709','')]},
  {d:21,c:'lt',z:'上班日',f:'Jour de travail',tags:[L('分頭','Séparés')],x:[work(),it(L('晚上','Soir'),'四季花月火鍋','Fondue Shiki Kagetsu','四季花月 火鍋 復興北路','下班後一起吃，松山 復興北路，17:30 到凌晨 1 點','Après le travail, Songshan, 17:30 à 1:00','idea')]},
  {d:22,c:'hl',z:'去花蓮',f:'Direction Hualien',tags:[L('看海','Vue mer')],x:[
   it('10:00','準備好出門搭車','Prêts à partir','','','',''),
