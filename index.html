@@ -447,6 +447,9 @@ const D=[
   it('09:00','桃園機場 第二航廈 抵達','Arrivée à TPE, terminal 2','桃園國際機場 第二航廈','從巴黎轉機一次過來，Shanety 去接機','De Paris, une escale. Shanety vient te chercher','ok'),
   go('car','回龍潭 約 30 分','Vers Longtan, env. 30 min'),
   it(L('白天','Journée'),'休息、倒時差','Repos, décalage horaire','','',''),
+  it('12:00','胖達讚蒜香豆乾','Tofu séché à l’ail Pangdazan','胖達讚蒜香豆乾 龍潭店 中正路179號','午餐，龍潭中正路，只收現金','Déjeuner, Longtan, espèces uniquement',''),
+  it(L('午餐','Midi'),'炸鷄大獅 龍潭百年店','Poulet frit Dashi','炸鷄大獅 龍潭百年店 中豐路355號','龍潭中豐路，只收現金','Longtan, espèces uniquement',''),
+  it(L('午餐','Midi'),'珍煮丹','Thé au lait Zhenzhudan','珍煮丹 桃園龍潭店 北龍路156號','壽星買一送一，先確認 app 有券','Anniversaire : 1 acheté 1 offert, vérifier le coupon dans l’app',''),
   it('17:30','和爸媽吃小山丘火鍋','Fondue Xiaoshanqiu avec mes parents','https://maps.app.goo.gl/6vzPH1VWZNZCfq2v6?g_st=ic','龍潭 華南路一段，自然系火鍋','Longtan, rue Huanan, fondue','')]},
  {d:14,c:'lt',z:'分頭的一天',f:'Chacun sa journée',tags:[L('分頭','Séparés')],x:[
   work(),
@@ -508,16 +511,15 @@ const D=[
   it('19:15','奕順軒','Yishunxuan','奕順軒 礁溪','買奶凍捲','Roulés à la crème',''),
   go('walk','步行 約 5 分到礁溪站','À pied jusqu’à la gare, env. 5 min'),
   tr('普悠瑪 235','Puyuma 235','19:58','礁溪','Jiaoxi','礁溪車站','21:29','板橋','Banqiao','板橋車站','ok','4 車 1、3 號，上車前先取票','Voiture 4, places 1 et 3')]},
- {d:24,c:'tp',z:'台北散步',f:'Balade à Taipei',tags:[L('看天氣','Selon la météo')],x:[
-  it('12:00','竣師父牛肉麵','Nouilles au bœuf Jun Shifu','竣師父牛肉麵 大安路一段52巷24號','大安路，忠孝復興站附近，中午 12:00 到 15:30，不能訂位，通常要排隊','Près de Zhongxiao Fuxing, 12:00 à 15:30, sans réservation, souvent la queue','idea'),
+ {d:24,c:'tp',z:'台北散步',f:'Balade à Taipei',tags:[L('拍貼','Photomaton')],x:[
+  it('10:00','從龍潭出發','Départ de Longtan','','','',''),
+  it('11:30','竣師父牛肉麵','Nouilles au bœuf Jun Shifu','竣師父牛肉麵 大安路一段52巷24號','12:00 開，先去排隊，13:00 前吃完，不能訂位','Ouvre à 12:00 : on fait la queue avant, fini vers 13:00, sans réservation','idea'),
   go('metro','捷運到拍貼店 約 20 分','Métro vers le photomaton, env. 20 min'),
-  it(L('下午','Après-midi'),'More and more 復古拍貼','Photomaton rétro More and more','More and more 復古拍貼機 承德路二段83-1號','大同區 承德路，自己挑框貼貼紙','Datong, photos rétro à décorer','idea'),
+  it('13:30','More and more 復古拍貼','Photomaton rétro More and more','More and more 復古拍貼機 承德路二段83-1號','大同區 承德路，拍到 15:00，自己挑框貼貼紙','Datong, jusqu’à 15:00, photos rétro à décorer','idea'),
   go('metro','捷運到華山 約 20 分','Métro vers Huashan, env. 20 min'),
-  it(L('下午','Après-midi'),'進擊的巨人 快閃店','Pop-up L’Attaque des Titans','華山1914文化創意產業園區 西二館','華山西二館，11:00 到 19:00','Huashan, de 11:00 à 19:00','idea'),
-  go('metro','捷運到信義區 約 20 分','Métro vers Xinyi, env. 20 min'),
-  it('17:30','惠安公園','Parc Hui’an','惠安公園 台北 信義區','看 101 夕陽，天氣好再去','Coucher de soleil sur le 101','idea'),
-  go('metro','捷運板南線到府中 約 50 分','Métro ligne bleue jusqu’à Fuzhong, env. 50 min'),
-  it(L('晚上','Soir'),'和高中同學唱歌','Karaoké avec des amis du lycée','凱悅KTV 板橋店 府中路126號','暫定，板橋凱悅，府中站附近','Provisoire, KTV Kaiyue à Banqiao, près de Fuzhong','idea')]},
+  it('15:30','進擊的巨人 快閃店','Pop-up L’Attaque des Titans','華山1914文化創意產業園區 西二館','暫定，逛到 18:00','Provisoire, jusqu’à 18:00','idea'),
+  go('metro','忠孝新生搭捷運到府中 約 40 分','Métro Zhongxiao Xinsheng → Fuzhong, env. 40 min'),
+  it('19:00','和高中同學唱歌','Karaoké avec des amis du lycée','凱悅KTV 板橋店 府中路126號','暫定，板橋凱悅，府中站附近，包廂還沒訂','Provisoire, KTV Kaiyue à Banqiao, près de Fuzhong, salle pas encore réservée','idea')]},
  {d:25,c:'lt',z:'Mael 回法國',f:'Retour en France',tags:[L('晚上起飛','Vol le soir')],ic:'jet',x:[
   it(L('白天','Journée'),'最後一天','Dernière journée','','還沒排','À définir','idea'),
   it('15:40','到桃園機場 第二航廈','À l’aéroport, terminal 2','桃園國際機場 第二航廈','建議起飛前 3 小時到','Conseillé : 3 h avant le vol',''),
@@ -630,7 +632,8 @@ const ALT=[
  ['cafe','CoffeeX 無咖啡因咖啡','Café déca CoffeeX','龍潭 聖亭路，11:30 開','Longtan, dès 11:30','https://maps.app.goo.gl/tHoKyoYyPs2Ht5F56?g_st=ic'],
  ['eat','好樂迪 唱歌晚餐','Karaoké Holiday + dîner','週日到週四 17:30 到 20:00 進場，$980 四菜一鍋飯一壺飲料，送唱 2 小時，另加一成服務費','Dim. à jeu., entrée 17:30 à 20:00 : 980 NT$, 4 plats, riz et boisson, 2 h de karaoké offertes, +10 %','好樂迪 通化店 基隆路二段111號'],
  ['play','看電影','Cinéma','有空檔再看，時間還沒定','Si on a un créneau','',],
- ['spa','魚飛溫泉會館','Sources Yufei','龍潭','Longtan','魚飛溫泉會館 龍潭']
+ ['spa','魚飛溫泉會館','Sources Yufei','龍潭','Longtan','魚飛溫泉會館 龍潭'],
+ ['spa','惠安公園','Parc Hui’an','信義區，看 101 夕陽，天氣好再去','Xinyi, coucher de soleil sur le 101','惠安公園 台北 信義區']
 ];
 /* shared picks: a Google Sheet behind an Apps Script web app. Anyone can read, writing needs the password */
 const API='https://script.google.com/macros/s/AKfycbyCejeyU1BwlT0b5F7Ak_m7A4vdTTGTNlZDiC1r6ieaIG4lRhSTqpbeDlVNjDCI36WK/exec';
@@ -642,7 +645,8 @@ let PICKS=LSG('tripPicks',[]);
 const pw=()=>LSG('tripPw','');
 const BASE=ALT.map((a,i)=>({id:'a'+i,cat:a[0],z:a[1],f:a[2],dz:a[3],df:a[4],q:a[5]}));
 const ov2=id=>PICKS.find(r=>r.id===id)||{};
-const allAlt=()=>BASE.map(b=>{const o=ov2(b.id);return {...b,day:+o.day||0,del:o.del==='1'}})
+const fixedDay=q=>{const k=String(q||'').split('?')[0];if(!k)return 0;const o=D.find(o=>o.x.some(x=>x.q&&String(x.q).split('?')[0]===k));return o?o.d:0};
+const allAlt=()=>BASE.map(b=>{const o=ov2(b.id);return {...b,day:+o.day||fixedDay(b.q),del:o.del==='1'}})
  .concat(PICKS.filter(r=>/^u/.test(r.id)).map(describe))
  .filter(a=>!a.del);
 const areas={台北:'Taipei',龍潭:'Longtan',宜蘭:'Yilan',花蓮:'Hualien',台南:'Tainan',高雄:'Kaohsiung'};
