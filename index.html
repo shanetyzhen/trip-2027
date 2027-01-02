@@ -915,6 +915,27 @@ renderToday();
 $('#v-today').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){tab(1);show(+b.dataset.go,0)}});
 const anim=()=>requestAnimationFrame(()=>{document.querySelectorAll('.ringc .pr').forEach(c=>c.style.strokeDashoffset=214*(1-c.dataset.p));document.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w)});
 tab(0);show(start,0);anim();
+/* self update: when a newer index.html is live, reload once and come back to the same tab, day and language */
+(()=>{let BUSY=0;const of=window.fetch.bind(window);window.fetch=(u,o)=>{if(o&&String(o.method).toUpperCase()==='POST'){BUSY++;return of(u,o).finally(()=>{BUSY--})}return of(u,o)};
+ const SS={g:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}},r:k=>{try{sessionStorage.removeItem(k)}catch(e){}}};
+ const sig=doc=>{const sc=[...doc.querySelectorAll('script:not([src])')].find(e=>e.textContent.includes('const D=['));const st=doc.querySelector('head style');return h36((sc?sc.textContent:'')+'\u0001'+(st?st.textContent:''))};
+ const HERE=sig(document);
+ try{const st=JSON.parse(SS.g('tripState')||'null');if(st){SS.r('tripState');if(st.l)document.body.dataset.l=st.l;if(st.v)document.body.dataset.v=st.v;sync();if(TB[st.t])tab(st.t);if(D[st.k])show(st.k,0)}}catch(e){}
+ const tabNow=()=>Math.max(0,[...document.querySelectorAll('[role=tab]')].findIndex(b=>b.getAttribute('aria-selected')==='true'));
+ const idle=()=>!BUSY&&sh.hidden&&$('#esheet').hidden&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName));
+ let running=false;
+ const check=async()=>{if(running||document.hidden||navigator.onLine===false||!idle())return;running=true;
+  try{const r=await of(location.pathname+'?chk='+Date.now(),{cache:'no-store',credentials:'omit'});if(!r.ok)return;const txt=await r.text();
+   const there=sig(new DOMParser().parseFromString(txt,'text/html'));
+   if(there===HERE){SS.r('tripUpd');return}
+   if(SS.g('tripUpd')===there||!idle())return;
+   SS.s('tripUpd',there);SS.s('tripState',JSON.stringify({t:tabNow(),k,l:document.body.dataset.l,v:document.body.dataset.v}));
+   location.replace(location.pathname+'?u='+there)}catch(e){}finally{running=false}};
+ const back=()=>{if(document.hidden)return;check();if(sh.hidden&&$('#esheet').hidden)pull()};
+ document.addEventListener('visibilitychange',back);window.addEventListener('pageshow',e=>{if(e.persisted)back()});window.addEventListener('online',check);
+ setTimeout(check,3000);setInterval(check,300000);
+ window.__upd={check,HERE,sig};
+})();
 }
 </script>
 </body>
