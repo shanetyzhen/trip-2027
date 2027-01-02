@@ -351,6 +351,17 @@ svg{display:block}
  html,body{background:var(--bg)}
  .aur{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 90px,#000 calc(100% - 90px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 90px,#000 calc(100% - 90px),transparent 100%)}
 }
+.tr2{display:flex;gap:6px;align-items:center}
+.ebtn{display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--line);font-size:10px;letter-spacing:.06em;color:var(--mute);background:transparent}
+.ebtn svg{width:13px;height:13px}
+.ebtn[aria-pressed=true]{color:var(--gold);border-color:rgba(216,181,109,.5)}
+.ectl{display:flex;gap:5px;margin-top:5px;flex-wrap:wrap}
+.ectl button{display:inline-flex;align-items:center;justify-content:center;min-width:30px;min-height:26px;padding:0 8px;border-radius:9px;border:1px solid rgba(216,181,109,.3);color:var(--gold2);font-size:11px;background:rgba(7,12,23,.45)}
+.ectl button svg{width:13px;height:13px}
+.tl .hid{opacity:.45}
+.eex{margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line)}
+.eex .eh{margin:12px 0 4px;font-size:10px;color:var(--mute);letter-spacing:.06em}
+#esheet select.fld{appearance:none;-webkit-appearance:none}
 </style>
 </head>
 <body data-l="zh" data-v="all">
@@ -378,6 +389,7 @@ svg{display:block}
 <div class="gov" id="gov" hidden role="dialog" aria-modal="true"></div>
 <div class="gchip" id="gchip" hidden></div>
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true"></div>
+<div class="sheet" id="esheet" hidden role="dialog" aria-modal="true"></div>
 <div class="ov" id="ov" hidden role="dialog" aria-modal="true"><div><div id="ovx"></div><b id="ovt"></b><small><span class="zh">點一下關閉</span><span class="fr">Touche pour fermer</span></small></div></div>
 
 <script>
@@ -411,6 +423,7 @@ const I={
  bowl:sv('<path d="M3 12h18a9 7 0 0 1-18 0zM8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4"/>'),
  spa:sv('<path d="M4 15c0 3 4 5 8 5s8-2 8-5H4zM8 12c0-2 1.5-2 1.5-4S8 6 8 4M12 12c0-2 1.5-2 1.5-4S12 6 12 4M16 12c0-2 1.5-2 1.5-4S16 6 16 4"/>'),
  act:sv('<path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 8v2M14 12v0M14 14v2"/>'),
+ ed:sv('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>'),
  home:sv('<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/>'),
  rcpt:sv('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'),
  gym:sv('<path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"/>',1.6),
@@ -531,13 +544,15 @@ const D=[
 ];
 const GO={car:I.car,walk:I.walk,metro:I.metro,train:I.train,bus:I.bus};
 let k=0;
+var EDIT=false;
+const ectl=x=>EDIT&&x._k?`<span class="ectl">${x._sub?'':`<button data-up="${x._k}" aria-label="上移">↑</button><button data-dn="${x._k}" aria-label="下移">↓</button>`}${x.sp?'':`<button data-ee="${x._k}" aria-label="編輯">${I.ed}</button>`}</span>`:'';
 const row=(x,c,i)=>{
- if(x.go)return `<li class="go" style="--i:${i}"><span></span><div>${GO[x.go]}<span>${L(x.z,x.f)}</span></div></li>`;
+ if(x.go)return `<li class="go${x._hid?' hid':''}" style="--i:${i}"><span></span><div>${GO[x.go]}<span>${L(x.z,x.f)}</span></div>${ectl(x)}</li>`;
  const st=x.st?`<span class="st ${x.st}">${ST[x.st]}</span>`:'';
- if(x.tr)return `<li class="it ${c}" style="--i:${i}"><time>${x.t1}</time><div><div class="tk"><span class="no">${L(x.no,x.nf)}</span><span>${P(x.a,x.af,x.qa)} ${x.t1} → ${x.t2} ${P(x.b,x.bf,x.qb)}</span>${st}</div>${x.dz?`<div class="ds" style="margin-top:4px">${L(x.dz,x.df)}</div>`:''}</div></li>`;
- return `<li class="it ${c}" style="--i:${i}"><time>${x.t}</time><div><div class="nm">${P(x.z,x.f,x.q)}${st}</div>${x.dz?`<div class="ds">${L(x.dz,x.df)}</div>`:''}</div></li>`;
+ if(x.tr)return `<li class="it ${c}${x._hid?' hid':''}" style="--i:${i}"><time>${x.t1}</time><div><div class="tk"><span class="no">${L(x.no,x.nf)}</span><span>${P(x.a,x.af,x.qa)} ${x.t1} → ${x.t2} ${P(x.b,x.bf,x.qb)}</span>${st}</div>${x.dz?`<div class="ds" style="margin-top:4px">${L(x.dz,x.df)}</div>`:''}${ectl(x)}</div></li>`;
+ return `<li class="it ${c}${x._hid?' hid':''}" style="--i:${i}"><time>${x.t}</time><div><div class="nm">${P(x.z,x.f,x.q)}${st}</div>${x.dz?`<div class="ds">${L(x.dz,x.df)}</div>`:''}${ectl(x)}</div></li>`;
 };
-const tl=A=>A.map((x,i)=>x.sp?`<li class="split" style="--i:${i}">${[['s','Shanety'],['m','Mael']].map(([c,n],j)=>`<div class="lane ${c}"><span class="who ${c}">${n}</span><ul class="tl">${[].concat(x.sp[j]).map(y=>row(y,c,i)).join('')}</ul></div>`).join('')}<p class="sn">${L(x.nz,x.nf)}</p></li>`:row(x,'b',i)).join('');
+const tl=A=>A.map((x,i)=>x.sp?`<li class="split" style="--i:${i}">${[['s','Shanety'],['m','Mael']].map(([c,n],j)=>`<div class="lane ${c}"><span class="who ${c}">${n}</span><ul class="tl">${[].concat(x.sp[j]).filter(y=>EDIT||!y._hid).map(y=>row(y,c,i)).join('')}</ul></div>`).join('')}<p class="sn">${L(x.nz,x.nf)}</p>${ectl(x)}</li>`:row(x,'b',i)).join('');
 const qs=A=>A.flatMap(x=>x.q?[x.q]:x.tr?[x.qa,x.qb]:[]).filter((q,i,a)=>q&&!/^https:/.test(q)&&q!==a[i-1]);
 const dir=A=>{const q=qs(A);if(q.length<2)return '';const w=q.slice(1,-1).join('|');return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(q[0])+'&destination='+encodeURIComponent(q.at(-1))+(w?'&waypoints='+encodeURIComponent(w):'');};
 const wd=d=>new Date(2027,0,d).getDay();
@@ -550,8 +565,8 @@ const dayHTML=(o)=>{const c=C[o.c],r=dir(o.x);return `<div class="dhero" style="
  <div class="acts">${r?`<a class="btn" href="${r}" target="_blank" rel="noopener">${I.route}${L('整天路線','Itinéraire')}</a>`:''}<a class="btn" href="${wx(c,o.d)}" target="_blank" rel="noopener">${I.sun}${L(c.z+'天氣','Météo '+c.f)}</a></div>
 </div>
 <div class="tools"><div class="lg"><span class="b">${L('一起','Ensemble')}</span><span class="s">Shanety</span><span class="m">Mael</span></div>
-<div class="seg" role="group" aria-label="看誰的行程"><button data-v="all">${L('全部','Tout')}</button><button data-v="s">S</button><button data-v="m">M</button></div></div>
-<ul class="tl">${tl(o.x.concat(pickItems(o.d)))}</ul>`;};
+<div class="tr2"><div class="seg" role="group" aria-label="看誰的行程"><button data-v="all">${L('全部','Tout')}</button><button data-v="s">S</button><button data-v="m">M</button></div><button class="ebtn" data-ed="1" aria-pressed="${EDIT}">${I.ed}<span>${EDIT?L('完成','OK'):L('編輯','Modifier')}</span></button></div></div>
+<ul class="tl">${tl(o.x.concat(EDIT?[]:pickItems(o.d)))}</ul>${EDIT?editExtras(o):''}`;};
 
 /* strip */
 $('#strip').innerHTML=D.map((o,i)=>{const c=C[o.c];return `<button class="pill${o.bd?' bd':''}" data-d="${i}" style="--c1:${c.c[0]};--c2:${c.c[1]}"><b>${o.d}</b><small>${L(WD[wd(o.d)].slice(1),WF[wd(o.d)])}</small><i></i></button>`}).join('');
@@ -702,7 +717,7 @@ $('#v-alt').innerHTML=`<div class="vt"><h2>${L('備選','En option')}</h2><p>${L
 <div class="go2"><button class="btn pri" type="submit">${I.star}${L('加進備選','Ajouter')}</button><span class="msg" id="af-m"></span></div></form>
 <div id="altw">${altHTML()}</div>`;
 const msg=(t,bad)=>{const m=$('#af-m');m.innerHTML=t;m.classList.toggle('bad',!!bad)};
-const redraw=()=>{$('#altw').innerHTML=altHTML();show(k,0);};
+const redraw=()=>{applyEdits();$('#altw').innerHTML=altHTML();show(k,0);renderToday();};
 const local=!API;
 if(local)msg(L('還沒連上共用清單，先存在這支手機','Pas encore partagé : enregistré sur ce téléphone'));
 const pull=async()=>{if(!API)return;try{const j=await (await fetch(API+'?a=list&t='+Date.now(),{credentials:'omit'})).json();if(j&&j.ok){PICKS=j.rows||[];LSS('tripPicks',PICKS);redraw();if(autoName)fillNote()}}catch(e){}};
@@ -785,7 +800,7 @@ sh.addEventListener('click',e=>{if(e.target===sh||e.target.closest('[data-x]')){
  if(b.dataset.rm){if(confirm('刪掉這個地方？ / Supprimer ?'))shSave({id,del:'1'});return}
  const d=+b.dataset.dd;shSave(/^u/.test(id)?{id,day:d?String(d):''}:{id,day:d?String(d):'',del:''})});
 $('#v-alt').addEventListener('click',e=>{const p=e.target.closest('[data-pick]');if(p){openPick(p.dataset.pick);return}const b=e.target.closest('[data-f],[data-area]');if(!b)return;if(b.hasAttribute('data-area'))region=b.dataset.area;else curF=b.dataset.f;$('#altw').innerHTML=altHTML()});
-pull();setInterval(()=>{if(!document.hidden&&sh.hidden)pull()},60000);
+pull();setInterval(()=>{if(!document.hidden&&sh.hidden&&$('#esheet').hidden)pull()},60000);
 
 /* tabs */
 const TB=[['v-today',I.home,L('今天','Aujourd’hui')],['v-days',I.cal,L('行程','Jours')],['v-fly',I.plane,L('航班','Vols')],['v-map',I.map,L('地圖','Carte')],['v-tips',I.tip,L('提示','Conseils')],['v-alt',I.star,L('備選','Options')]];
@@ -805,8 +820,77 @@ else $('#cd').innerHTML=L('回憶','Souvenirs');
 /* toggles */
 const sync=()=>{const b=document.body;document.querySelectorAll('button[data-l]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===b.dataset.l));document.querySelectorAll('button[data-v]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===b.dataset.v));document.documentElement.lang=b.dataset.l==='fr'?'fr':'zh-Hant'};
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.l)document.body.dataset.l=t.dataset.l;if(t.dataset.v)document.body.dataset.v=t.dataset.v;sync()});
+/* itinerary edits, saved in the same sheet as 備選: rows "ae…" change a planned entry, rows "an…" add one; the data sits as JSON in the note column */
+const h36=t=>{let h=2166136261;for(const ch of t){h^=ch.codePointAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36)};
+const zhOf=t=>{t=String(t||'');const m=/<span class="zh">([\s\S]*?)<\/span>/.exec(t);return m?m[1]:t};
+D.forEach(o=>{const seen={},key=p=>{seen[p]=(seen[p]||0)+1;return 'ae'+o.d+h36(p+'#'+seen[p])};
+ o.x.forEach(x=>{if(x.sp){x._k=key('sp|'+zhOf(x.nz));x.sp.forEach((l,j)=>[].concat(l).forEach(y=>{y._k=key('l'+j+'|'+(y.go||'')+'|'+zhOf(y.z));y._sub=1}))}
+  else x._k=key((x.go?'go:'+x.go:x.tr?'tr':'it')+'|'+zhOf(x.tr?x.no:x.z))})});
+const ORIG=D.map(o=>JSON.stringify(o.x));
+const EROWS=()=>PICKS.filter(r=>/^a[en][a-z0-9]+$/.test(r.id)&&(r.cat==='edit'||r.cat==='add')&&r.del!=='1').map(r=>{let j={};try{j=JSON.parse(String(r.note||'').replace(/^j/,''))||{}}catch(e){}return {id:r.id,cat:r.cat,j}});
+var HID={},EDITS={};
+function applyEdits(){
+ const rows=EROWS();EDITS={};rows.forEach(r=>{if(r.cat==='edit')EDITS[r.id]=r.j});
+ const days={};HID={};D.forEach(o=>{days[o.d]=[];HID[o.d]=[]});
+ const fix=(y,j)=>{if(j.t!=null&&!y.go&&!y.tr)y.t=esc(j.t);if(j.z!=null&&!y.tr){y.z=esc(j.z);y.f=y.z}if(j.dz!=null&&!y.go){y.dz=esc(j.dz);y.df=y.dz}if(j.h)y._hid=1};
+ D.forEach((o,i)=>JSON.parse(ORIG[i]).forEach((x,n)=>{const j=EDITS[x._k];let d=o.d,ord=n*10;
+  if(x.sp)x.sp=x.sp.map(l=>[].concat(l).map(y=>{if(EDITS[y._k])fix(y,EDITS[y._k]);return y}));
+  if(j){if(!x.sp){const h=j.h;fix(x,{...j,h:0});if(h)x._hid=1}if(j.d&&days[+j.d])d=+j.d;if(j.o!=null&&isFinite(+j.o))ord=+j.o;else if(d!==o.d)ord=1000}
+  x._o=ord;(x._hid?HID[d]:days[d]).push(x)}));
+ rows.filter(r=>r.cat==='add').forEach(r=>{const j=r.j,d=days[+j.d]?+j.d:D[0].d,x=it(esc(j.t||''),esc(j.z||''),esc(j.z||''),esc(String(j.q||'').slice(0,300)),esc(j.dz||''),esc(j.dz||''),'');
+  x._k=r.id;x._new=1;x._o=j.o!=null&&isFinite(+j.o)?+j.o:2000;(j.h?HID[d]:days[d]).push(x)});
+ D.forEach(o=>{o.x=days[o.d].sort((a,b)=>a._o-b._o)});
+}
+const editExtras=o=>`<div class="eex"><button class="btn" data-eadd="1">＋ ${L('新增一項','Ajouter')}</button>${HID[o.d]&&HID[o.d].length?`<p class="eh">${L('已隱藏','Masqué')}</p><ul class="tl">${HID[o.d].map(x=>`<li class="it hid"><time>${x.t||''}</time><div><div class="nm">${L(x.z||x.no||'',x.f||x.nf||'')}</div><span class="ectl"><button data-eshow="${x._k}">${L('恢復顯示','Réafficher')}</button></span></div></li>`).join('')}</ul>`:''}<p class="eh">${L('改過的內容兩種語言都顯示你打的字。','Le texte modifié s’affiche tel quel dans les deux langues.')}</p></div>`;
+const es=$('#esheet');
+const findK=key=>{for(const o of D){for(const x of o.x){if(x._k===key)return {x,o};if(x.sp)for(const l of x.sp)for(const y of [].concat(l))if(y._k===key)return {x:y,o}}for(const x of HID[o.d]||[])if(x._k===key)return {x,o}}return null};
+const saveEdit=async(key,j,extra)=>{const isNew=/^an/.test(key);if(!isNew&&!Object.keys(j).length)extra={...(extra||{}),del:'1'};const note='j'+JSON.stringify(j);if(note.length>490)return {ok:false,err:'long'};
+ const pe=$('#e-p'),p=pe?pe.value.trim():'';if(API&&!pw()&&!p)return {ok:false,err:'nopw'};
+ return push({id:key,cat:isNew?'add':'edit',note,del:'',...(extra||{})},p)};
+const emsg=(t)=>{const m=$('#e-m');if(m)m.innerHTML=t};
+const eErr=j=>j.err==='long'?L('字太多了，縮短一點','Trop long'):j.err==='nopw'?L('請輸入密碼','Mot de passe ?'):errTxt(j);
+const openEdit=(key,dNew)=>{const f=key?findK(key):null;const x=f?f.x:{};const isNew=!key||/^an/.test(key);const cur=key?(EDITS[key]||{}):{};
+ const newJ=isNew&&key?(EROWS().find(r=>r.id===key)||{}).j||{}:{};
+ const v={t:x.go||x.tr?'':zhOf(x.t||''),z:x.tr?'':zhOf(x.z||''),dz:x.go||x.tr?'':zhOf(x.dz||''),q:isNew?(newJ.q||''):'',d:f?f.o.d:(dNew||D[k].d)};
+ es.innerHTML=`<div><h4>${key?L('編輯這一項','Modifier'):L('新增一項','Ajouter')}</h4><p>${L('改好按存檔，兩支手機都會更新。','Enregistre : les deux téléphones se mettent à jour.')}</p>
+ ${x.go||x.tr?'':`<input class="fld" id="e-t" maxlength="20" placeholder="時間 / Heure" value="${esc(v.t)}">`}
+ ${x.tr?`<p>${L(x.no,x.nf)}</p>`:`<input class="fld" id="e-z" maxlength="60" placeholder="名稱 / Nom" value="${esc(v.z)}">`}
+ ${x.go||x.tr?'':`<input class="fld" id="e-dz" maxlength="150" placeholder="備註 / Note" value="${esc(v.dz)}">`}
+ ${isNew?`<input class="fld" id="e-q" maxlength="200" placeholder="Google 地圖連結或地址（可不填）/ Lieu" value="${esc(v.q)}">`:''}
+ ${x._sub?'':`<select class="fld" id="e-d">${DAYS.map(d=>`<option value="${d}"${d===v.d?' selected':''}>1/${d} ${WD[wd(d)]}</option>`).join('')}</select>`}
+ ${API&&!pw()?`<input class="fld" id="e-p" type="password" inputmode="numeric" placeholder="密碼 / Mot de passe">`:''}
+ <div class="row"><button class="btn pri" data-esave="1">${L('存檔','Enregistrer')}</button>${key?(x._hid?`<button class="btn" data-eunhide="1">${L('恢復顯示','Réafficher')}</button>`:`<button class="btn" data-ehide="1">${isNew?L('刪掉','Supprimer'):L('隱藏','Masquer')}</button>`):''}${key&&!isNew&&EDITS[key]?`<button class="btn" data-erev="1">${L('還原原本','Rétablir')}</button>`:''}<button class="btn g" data-ex="1">${L('關閉','Fermer')}</button></div><div class="msg" id="e-m"></div></div>`;
+ es.dataset.key=key||'';es._v=v;es._cur=isNew&&key?newJ:cur;es._sub=!!x._sub;es.hidden=false};
+es.addEventListener('click',async e=>{if(e.target===es||e.target.closest('[data-ex]')){es.hidden=true;return}
+ const key=es.dataset.key,v=es._v,b=e.target.closest('[data-esave],[data-ehide],[data-erev],[data-eunhide]');if(!b)return;
+ let r;
+ if(b.dataset.eunhide){const j={...es._cur};delete j.h;r=await saveEdit(key,j)}
+ else  if(b.dataset.erev){r=await (async()=>{const pe=$('#e-p'),p=pe?pe.value.trim():'';if(API&&!pw()&&!p)return {ok:false,err:'nopw'};return push({id:key,del:'1'},p)})()}
+ else if(b.dataset.ehide){if(/^an/.test(key)){if(!confirm('刪掉這一項？ / Supprimer ?'))return;const pe=$('#e-p'),p=pe?pe.value.trim():'';if(API&&!pw()&&!p){emsg(eErr({err:'nopw'}));return}r=await push({id:key,del:'1'},p)}else r=await saveEdit(key,{...es._cur,h:1})}
+ else{const g=id=>{const el=$(id);return el?el.value.trim():null};const j={...es._cur};
+  const t=g('#e-t'),z=g('#e-z'),dz=g('#e-dz'),q=g('#e-q'),dd=g('#e-d');
+  if(!key){if(!z){emsg(L('請填名稱','Nom ?'));return}const nk='an'+Date.now().toString(36);const day=+dd||D[k].d;const last=(D.find(o=>o.d===day)||{x:[]}).x.reduce((m,x)=>Math.max(m,x._o||0),0);
+   r=await saveEdit(nk,{t:t||'',z,dz:dz||'',q:q||'',d:day,o:last+10})}
+  else{if(t!=null&&t!==v.t)j.t=t;if(z!=null&&z!==v.z)j.z=z;if(dz!=null&&dz!==v.dz)j.dz=dz;if(q!=null)j.q=q;if(dd!=null&&+dd!==v.d){j.d=+dd;delete j.o}
+   if(/^an/.test(key)){if(z!=null)j.z=z;if(t!=null)j.t=t;if(dz!=null)j.dz=dz}
+   r=await saveEdit(key,j)}}
+ if(r&&r.ok)es.hidden=true;else{emsg(eErr(r||{}));if(r&&r.err==='pw')LSS('tripPw','')}});
+const swap=async(key,dir)=>{const f=findK(key);if(!f)return;const list=f.o.x,i=list.findIndex(x=>x._k===key),n=list[i+dir];if(!n||!n._k)return;
+ const a=list[i],oa=a._o,ob=n._o===oa?oa+dir:n._o;
+ const put=(x,o)=>/^an/.test(x._k)?saveEdit(x._k,{...((EROWS().find(r=>r.id===x._k)||{}).j||{}),o}):saveEdit(x._k,{...(EDITS[x._k]||{}),o});
+ if(API&&!pw()){openEdit(key);emsg(L('先輸入密碼再按存檔，之後就能直接移動','Saisis le mot de passe une fois'));return}
+ const r1=await put(a,ob);if(!r1.ok){alert(eErr(r1));return}const r2=await put(n,oa);if(!r2.ok)alert(eErr(r2))};
+$('#dayw').addEventListener('click',e=>{const b=e.target.closest('[data-ed],[data-ee],[data-up],[data-dn],[data-eadd],[data-eshow]');if(!b)return;e.preventDefault();
+ if(b.dataset.ed){EDIT=!EDIT;show(k,0);return}
+ if(b.dataset.ee){openEdit(b.dataset.ee);return}
+ if(b.dataset.eadd){openEdit('',D[k].d);return}
+ if(b.dataset.up){swap(b.dataset.up,-1);return}
+ if(b.dataset.dn){swap(b.dataset.dn,1);return}
+ if(b.dataset.eshow){const key=b.dataset.eshow;if(API&&!pw()){openEdit(key);return}const j=/^an/.test(key)?{...((EROWS().find(r=>r.id===key)||{}).j||{}),h:0}:{...(EDITS[key]||{})};delete j.h;saveEdit(key,j).then(r=>{if(!r.ok)alert(eErr(r))})}});
+applyEdits();
 /* today view */
-const flat=A=>A.flatMap(x=>x.sp?[].concat(...x.sp):[x]);
+const flat=A=>A.flatMap(x=>x.sp?[].concat(...x.sp).filter(y=>!y._hid):[x]);
+function renderToday(){
 const BK=D.flatMap((o,i)=>flat(o.x).filter(x=>x.st==='ok'||x.st==='todo').map(x=>({o,i,x})));
 const bkRow=({o,i,x})=>`<button class="bk" data-go="${i}"><span class="dt">1/${o.d}</span><b>${x.tr?L(x.no+' '+x.a+' → '+x.b,x.nf+' '+x.af+' → '+x.bf):L(x.z,x.f)}</b><span class="st ${x.st}">${ST[x.st]}</span></button>`;
 const todo=BK.filter(b=>b.x.st==='todo'),done=BK.filter(b=>b.x.st==='ok');
@@ -820,6 +904,8 @@ $('#v-today').innerHTML=`<div class="vt"><h2>${L('今天','Aujourd’hui')}</h2>
 <div class="sec"><h4>${L('訂位進度','Réservations')}<span class="c">${done.length} / ${BK.length}</span></h4><div class="bar"><i style="--w:0%" data-w="${Math.round(done.length/BK.length*100)}%"></i></div>
 <h4>${L('還沒訂','À réserver')}<span class="c">${todo.length}</span></h4>${todo.map(bkRow).join('')}
 <details class="oklist"><summary>${L('已訂 '+done.length+' 項，點開看','Déjà réservé : '+done.length)}</summary>${done.map(bkRow).join('')}</details></div>`;
+}
+renderToday();
 $('#v-today').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){tab(1);show(+b.dataset.go,0)}});
 const anim=()=>requestAnimationFrame(()=>{document.querySelectorAll('.ringc .pr').forEach(c=>c.style.strokeDashoffset=214*(1-c.dataset.p));document.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w)});
 tab(0);show(start,0);anim();
